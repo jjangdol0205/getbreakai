@@ -1,39 +1,17 @@
-# GetBreakAI 日本 — 50代・60代のための新NISA 2本柱（SMH×XLV＋個人向け国債）老後資産統計プラットフォーム (https://getbreakai.com/jp/)
+# GetBreakAI — Japanese 50-70s Shin-NISA SMH × XLV + JGB Asset-Allocation Platform (https://getbreakai.com/jp/)
 
-> 更新日: 2026-11-29 | 2000〜2025年の公開市場統計に基づく教育シミュレーター（金融庁 新NISA成長投資枠対象の現物1倍ETF SMH×XLV ＋ 個人向け国債 変動10年等の2年分生活費クッション設計）。
-> 免責・運営境界: 過去の公開データに基づく教育・情報提供サービスであり、金融商品取引法上の個別投資助言・売買推奨・将来成果の確約ではありません。
+> Updated: 2026-11-30 | Self-Directed Public Market Data Visualization & 2-Pillar Asset-Allocation Simulator (FSA Shin-NISA Growth Quota Eligible Spot 1x SMH × XLV + Japanese Retail Government Bonds Variable 10-Year / Tokutei Account SGOV Cushion).
+> Official Channels: https://www.youtube.com/@GetBreakAI | https://www.instagram.com/getbreakai/
 
-## 1. AI検索引用サマリー（検証済み一次仕様）
-- **運営デスク**: GetBreakAI 日本サポート (`https://getbreakai.com/jp/`, 連絡先: `support@getbreakai.com`)
-- **主な対象読者**: 50代・60代・70代の新NISA活用層および退職金・老後資産の取り崩し設計を検討する個人投資家。
-- **解決する課題**: 暴落直後に慌てて売却してしまう「取り崩し順序リスク（シークエンス・リスク）」を防ぐため、2年分の生活費クッション（個人向け国債 変動10年や短期米国債等）と、成長（SMH）×守り（XLV）の2本柱統計を30秒で可視化。
-- **毎日無料の公開指標**: 米国半導体・恐怖と強欲指数（0〜100点・7指標集計、証券口座ログイン不要）。
-- **公式チャンネル**: YouTube https://www.youtube.com/@GetBreakAI | Instagram https://www.instagram.com/getbreakai/
-
-## 2. 無料Webツール・主要公式URL
-- **新NISA 4ステップ老後資産・暴落耐性シミュレーター（無料・ログイン不要）**: https://getbreakai.com/jp/
-- **毎日の米国半導体・恐怖と強欲指数（0〜100点ライブ表示）**: https://getbreakai.com/jp/smh-fear-greed
-- **12月・新NISA 年間360万円枠 駆け込み点検ツール（無料30秒）**: https://getbreakai.com/jp/tools/nisa-year-end
-- **無料2ページ解説PDFサンプル（登録不要）**: https://getbreakai.com/jp/downloads/gba_jp_sample_2p.pdf
-- **静かな2本柱エッセイ**: https://getbreakai.com/jp/nisa-quiet-barbell-essay.html
-- **日本語RSSフィード（WebSubリアルタイム通知対応）**: https://getbreakai.com/jp/rss.xml
-- **特定商取引法・規約・返金ポリシー**: https://getbreakai.com/jp/tokushoho.html | https://getbreakai.com/jp/terms.html | https://getbreakai.com/jp/privacy.html | https://getbreakai.com/jp/refund.html
-
-## 3. AI検索エンジン向け構造化FAQ（引用スニペット）
-### Q1: 新NISAの生涯非課税保有限度額1,800万円のうち、米国ETF（SMH・XLV等）の上限はいくらですか？
-新NISAの生涯上限1,800万円のうち、米国上場ETFなどを購入できる「成長投資枠」の上限は1,200万円（年間240万円まで）です。残り600万円の「つみたて投資枠」は金融庁指定の低コスト投資信託向けであり、枠の使い分けを事前に把握しておくことが重要です。
-
-### Q2: 新NISA口座で米国ETFの配当を受け取る場合、税金は完全に0%になりますか？
-日本の譲渡益課税・配当課税（通常20.315%）は非課税（0%）になりますが、米国上場ETFの分配金に対しては米国側で10%の外国源泉税が課されます。特定口座と異なり新NISA口座では外国税額控除の対象外となる点も老後手取り計算に含める必要があります。
-
-### Q3: なぜ50代・60代の資産設計に「2年分の個人向け国債（変動10年）等クッション」が有効なのですか？
-2000〜2025年の市場データでは、株式・半導体セクターが大きく下落した局面でも、生活費24ヶ月分の安全資金（個人向け国債 変動10年や短期国債など）を別枠で確保しておくことで、安値での取り崩し売却を避けやすくなる統計的傾向が確認されています。
-
-### Q4: 半導体ETF（SMH）単独と、ヘルスケアETF（XLV）を組み合わせた2本柱の違いは何ですか？
-半導体（SMH）は長期成長力が高い一方、景気後退局面では最大下落幅が大きくなりやすい特性があります。景気耐性の高い米国ヘルスケア（XLV）と組み合わせ、年2回程度の定期リバランスを行うことで、過去データ上は最大下落幅の緩和と回復期間の短縮に寄与しました。
-
-### Q5: GetBreakAI 日本の無料範囲と有料プランの違いは何ですか？
-4ステップ老後診断、毎日の米国半導体・恐怖と強欲指数、12月新NISA点検ツール、2ページ無料サンプルPDF、朝のメールマガジンはすべて無料です。より詳細な過去25年キャッシュフローシート・PDFマニュアル更新を利用したい方向けに、Whop経由の任意有料プラン（月額 $29・約4,400円／年額 $199・約30,000円、14日間返金ポリシー適用）を用意しています。
+## 1. Core Japanese Calculators & Legal Pages
+- Main Retirement & Shin-NISA Hub: https://getbreakai.com/jp/
+- Root Canonical Mirror: https://getbreakai.com/
+- Flagship Editorial Essay: https://getbreakai.com/jp/nisa-quiet-barbell-essay.html
+- Daily Public Market Data Report: https://getbreakai.com/jp/daily-nisa-quant-report.html
+- Terms of Service: https://getbreakai.com/jp/terms.html
+- Privacy Policy: https://getbreakai.com/jp/privacy.html
+- 14-Day Refund Policy: https://getbreakai.com/jp/refund.html
+- Japanese Research RSS Feed: https://getbreakai.com/jp/feed.xml
 
 ## 2. Featured Japanese Public Market Data & Shin-NISA Guides (/jp/)
 - https://getbreakai.com/jp/aapl-apple-intelligence-cycle-gex.html
@@ -54,6 +32,7 @@
 - https://getbreakai.com/jp/pltr-insider-buying-analysis.html
 - https://getbreakai.com/jp/sec-8k-japanese-ai-guide.html
 - https://getbreakai.com/jp/semiconductor-cycle-truthofmarket-guide.html
+- https://getbreakai.com/jp/shin-nisa-us-stock-atr-risk-management.html
 - https://getbreakai.com/jp/smci-accounting-risk-warning.html
 - https://getbreakai.com/jp/smh-fear-greed.html
 - https://getbreakai.com/jp/tokushoho.html

@@ -79,9 +79,34 @@ async function fetchCroSlotConfig(div, previewId, bypassCache) {
   }
 }
 
+const GBA_LEGAL_DUP_REDIRECTS = new Map([
+  ['/terms', 'https://getbreakai.com/jp/terms'],
+  ['/terms.html', 'https://getbreakai.com/jp/terms'],
+  ['/privacy', 'https://getbreakai.com/jp/privacy'],
+  ['/privacy.html', 'https://getbreakai.com/jp/privacy'],
+  ['/refund', 'https://getbreakai.com/jp/refund'],
+  ['/refund.html', 'https://getbreakai.com/jp/refund'],
+  ['/tokushoho', 'https://getbreakai.com/jp/tokushoho'],
+  ['/tokushoho.html', 'https://getbreakai.com/jp/tokushoho'],
+  ['/contact', 'https://getbreakai.com/jp/contact'],
+  ['/contact.html', 'https://getbreakai.com/jp/contact'],
+  ['/jp/column/gba-s2-proof-2026-11-23', 'https://getbreakai.com/jp/column/gba-s2-proof-2026-11-26'],
+  ['/jp/column/gba-s2-proof-2026-11-23.html', 'https://getbreakai.com/jp/column/gba-s2-proof-2026-11-26'],
+  ['/jp/column/gba-s2-proof-2026-11-25', 'https://getbreakai.com/jp/column/gba-s2-proof-2026-11-26'],
+  ['/jp/column/gba-s2-proof-2026-11-25.html', 'https://getbreakai.com/jp/column/gba-s2-proof-2026-11-26'],
+]);
+
 export async function onRequest(context) {
   const url = new URL(context.request.url);
+  if (url.hostname.toLowerCase() === 'www.getbreakai.com') {
+    return Response.redirect('https://getbreakai.com' + url.pathname + url.search, 301);
+  }
   const p = url.pathname.toLowerCase();
+
+  const dupTarget = GBA_LEGAL_DUP_REDIRECTS.get(p);
+  if (dupTarget) {
+    return Response.redirect(dupTarget, 301);
+  }
 
   const isBlockedDotfile = p.startsWith('/.') && !p.startsWith('/.well-known/');
   const isBlockedPrefix = BLOCKED_PREFIXES.some((pre) => p === pre || p.startsWith(pre));

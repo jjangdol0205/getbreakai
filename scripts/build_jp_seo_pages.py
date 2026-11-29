@@ -446,12 +446,12 @@ def build_page_html(item, date_str, all_specs):
 
     if is_flagship_nisa_guide:
         related_links_html = "\n".join([
-            '<li><a href="/jp/nisa-quiet-barbell-essay.html" style="color:#1d4ed8; text-decoration:none; font-weight:700;">火曜の夜に証券アプリを閉じる理由 — 半導体（SMH）と医療（XLV）という2つの時計</a></li>',
-            '<li><a href="/jp/semiconductor-cycle-truthofmarket-guide.html" style="color:#1d4ed8; text-decoration:none; font-weight:700;">半導体サイクル26年統計と「新NISA（SMH × XLV）＋個人向け国債（変動10年）」2本柱連携ガイド</a></li>',
-            '<li><a href="/jp/daily-nisa-quant-report.html" style="color:#1d4ed8; text-decoration:none; font-weight:700;">朝の資産守り＆新NISA公開データ日報（SMH × XLV ＋ 個人向け国債 2本柱）</a></li>',
-            '<li><a href="/jp/unh-defensive-healthcare-insider-buy.html" style="color:#1d4ed8; text-decoration:none; font-weight:700;">ユナイテッドヘルス(UNH) ディフェンシブ医療株の連続増配データとSEC Form-4公開記録</a></li>',
-            '<li><a href="/jp/lly-form4-insider-cluster-buy.html" style="color:#1d4ed8; text-decoration:none; font-weight:700;">イーライリリー(LLY) SEC Form-4経営陣の市場内自社株取得データと医薬品研究開発開示</a></li>',
-            '<li><a href="/jp/msft-azure-ai-copilot-sec-8k.html" style="color:#1d4ed8; text-decoration:none; font-weight:700;">マイクロソフト(MSFT) クラウド収益・連続増配データと新NISA長期コア保有シミュレーション</a></li>',
+            '<li><a href="/jp/nisa-quiet-barbell-essay" style="color:#1d4ed8; text-decoration:none; font-weight:700;">火曜の夜に証券アプリを閉じる理由 — 半導体（SMH）と医療（XLV）という2つの時計</a></li>',
+            '<li><a href="/jp/semiconductor-cycle-truthofmarket-guide" style="color:#1d4ed8; text-decoration:none; font-weight:700;">半導体サイクル26年統計と「新NISA（SMH × XLV）＋個人向け国債（変動10年）」2本柱連携ガイド</a></li>',
+            '<li><a href="/jp/daily-nisa-quant-report" style="color:#1d4ed8; text-decoration:none; font-weight:700;">朝の資産守り＆新NISA公開データ日報（SMH × XLV ＋ 個人向け国債 2本柱）</a></li>',
+            '<li><a href="/jp/unh-defensive-healthcare-insider-buy" style="color:#1d4ed8; text-decoration:none; font-weight:700;">ユナイテッドヘルス(UNH) ディフェンシブ医療株の連続増配データとSEC Form-4公開記録</a></li>',
+            '<li><a href="/jp/lly-form4-insider-cluster-buy" style="color:#1d4ed8; text-decoration:none; font-weight:700;">イーライリリー(LLY) SEC Form-4経営陣の市場内自社株取得データと医薬品研究開発開示</a></li>',
+            '<li><a href="/jp/msft-azure-ai-copilot-sec-8k" style="color:#1d4ed8; text-decoration:none; font-weight:700;">マイクロソフト(MSFT) クラウド収益・連続増配データと新NISA長期コア保有シミュレーション</a></li>',
         ])
     else:
         related_candidates = [
@@ -764,7 +764,7 @@ def build_page_html(item, date_str, all_specs):
     <div class="essay-topbar-inner">
       <a href="/jp/" class="essay-pub-brand">GetBreakAI ・ 朝刊エッセイ＆公開データ研究</a>
       <nav class="essay-top-nav" aria-label="記事ナビゲーション">
-        <a href="/jp/nisa-quiet-barbell-essay.html">代表エッセイ</a>
+        <a href="/jp/nisa-quiet-barbell-essay">代表エッセイ</a>
         <a href="/jp/#gba-retirement-architect-jp">セクター過去統計エクスプローラー</a>
         <button type="button" onclick="openGbaStarterManualModal()">¥0 基本マニュアル</button>
       </nav>
@@ -2510,7 +2510,7 @@ def build_hub_html(date_str: str, all_specs: list, is_root: bool = False) -> str
       </div>
       <p class="pw-mor-note" style="line-height:1.72;">
         <strong>デジタルコンテンツ標準返金・解約ポリシー：</strong> ①未閲覧・未ダウンロード時は決済後7日以内100%全額返金 ②デジタルPDF・コンテンツ閲覧／ダウンロード開始後の自己都合返金不可（上記無料2pサンプルを必ず事前にご確認ください） ③ファイル不具合・システム障害・重複決済時は100%返金 ④定期購読は違約金なし・いつでも1クリックで次回決済停止可能。<br>
-        公式決済基盤：{MOR_LABEL_EN_JP}（日本円 JPY 建て請求：月額 ¥4,400 / 年額 ¥29,800） ・ お問い合わせ：<a href="mailto:support@getbreakai.com" style="color:inherit;text-decoration:underline;">support@getbreakai.com</a> ・ <a href="/jp/archive.html" style="color:inherit;text-decoration:underline;">月次あんしんレポート・アーカイブ</a><br>
+        公式決済基盤：{MOR_LABEL_EN_JP}（日本円 JPY 建て請求：月額 ¥4,400 / 年額 ¥29,800） ・ お問い合わせ：<a href="mailto:support@getbreakai.com" style="color:inherit;text-decoration:underline;">support@getbreakai.com</a> ・ <a href="/jp/archive" style="color:inherit;text-decoration:underline;">月次あんしんレポート・アーカイブ</a><br>
         提供区分：「{SOFTWARE_POSITIONING_JP}」
       </p>
       <div style="margin-top:18px;padding:16px 18px;background:#FFFFFF;border:1px solid #E2E8F0;border-radius:10px;font-size:0.88rem;color:#475569;">
@@ -2536,7 +2536,7 @@ def build_hub_html(date_str: str, all_specs: list, is_root: bool = False) -> str
           <button type="button" class="pw-btn-primary" id="btnDownloadGbaCustomPdf" onclick="openGbaCustomPdfWindowJp()" style="background:#FFFFFF;color:#0F2C22;border:1.5px solid #0F2C22;">
             カスタム金額シートを印刷 &rarr;
           </button>
-          <a href="/jp/archive.html" style="font-weight:700;color:#065F46;text-decoration:underline;font-size:0.9rem;">月次あんしんレポート・Q&amp;Aアーカイブ &rarr;</a>
+          <a href="/jp/archive" style="font-weight:700;color:#065F46;text-decoration:underline;font-size:0.9rem;">月次あんしんレポート・Q&amp;Aアーカイブ &rarr;</a>
         </div>
 
         <div id="gbaScreen4YenTable" class="pw-table-card" style="margin-bottom:18px;"></div>
@@ -2569,15 +2569,15 @@ def build_hub_html(date_str: str, all_specs: list, is_root: bool = False) -> str
     <div class="pw-legal-links">
       <span>GetBreakAI Japan Research</span>
       <span>&middot;</span>
-      <a href="/jp/terms.html">利用規約</a>
+      <a href="/jp/terms">利用規約</a>
       <span>&middot;</span>
-      <a href="/jp/privacy.html">プライバシーポリシー</a>
+      <a href="/jp/privacy">プライバシーポリシー</a>
       <span>&middot;</span>
-      <a href="/jp/refund.html">返金・解約ポリシー</a>
+      <a href="/jp/refund">返金・解約ポリシー</a>
       <span>&middot;</span>
-      <a href="/jp/tokushoho.html">特定商取引法に基づく表記</a>
+      <a href="/jp/tokushoho">特定商取引法に基づく表記</a>
       <span>&middot;</span>
-      <a href="/jp/contact.html">お問い合わせ</a>
+      <a href="/jp/contact">お問い合わせ</a>
       <span>&middot;</span>
       <a href="https://www.youtube.com/@GetBreakAI" target="_blank" rel="noopener">公式YouTube @GetBreakAI</a>
       <span>&middot;</span>

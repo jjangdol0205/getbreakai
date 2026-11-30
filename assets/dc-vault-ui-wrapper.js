@@ -332,7 +332,19 @@
         return true;
       }
       var b3 = document.getElementById('btnOpenPwRestoreJp');
-      if (b3) { b3.click(); return true; }
+      if (b3) { try { b3.click(); } catch (_) {} }
+      var m3 = document.getElementById('pwRestoreModalJp');
+      if (m3) {
+        m3.classList.add('is-open');
+        var closeBtn3 = m3.querySelector('.pw-back-btn');
+        if (closeBtn3 && !closeBtn3.getAttribute('data-dc-vw-close')) {
+          closeBtn3.setAttribute('data-dc-vw-close', '1');
+          closeBtn3.addEventListener('click', function () {
+            m3.classList.remove('is-open');
+          });
+        }
+        return true;
+      }
     } else if (DIV === 'KFK') {
       var hdrBtn = document.querySelector('.atelier-header-link');
       if (hdrBtn) hdrBtn.click();

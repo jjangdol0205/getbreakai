@@ -15,6 +15,11 @@ const SLUG_MAP = {
   "yt-guides": "https://getbreakai.com/jp/guides/?utm_source=youtube&utm_medium=video&utm_campaign=go_yt_guides",
   "ig": "https://getbreakai.com/jp/?utm_source=instagram&utm_medium=social&utm_campaign=go_ig",
   "ig-b": "https://getbreakai.com/jp/?utm_source=instagram&utm_medium=social&utm_campaign=go_ig&utm_content=slot_b_flowchar",
+  "pin": "https://getbreakai.com/jp/?utm_source=pinterest&utm_medium=social&utm_campaign=go_pin",
+  "pin-fg": "https://getbreakai.com/jp/smh-fear-greed?utm_source=pinterest&utm_medium=social&utm_campaign=go_pin-fg",
+  "pin-guides": "https://getbreakai.com/jp/guides/?utm_source=pinterest&utm_medium=social&utm_campaign=go_pin-guides",
+  "pin-nisa": "https://getbreakai.com/jp/tools/nisa-year-end?utm_source=pinterest&utm_medium=social&utm_campaign=go_pin-nisa",
+  "pin-sample": "https://getbreakai.com/jp/downloads/gba_jp_sample_2p.pdf",
   "share": "https://getbreakai.com/jp/?utm_source=share_card&utm_medium=referral&utm_campaign=go_share"
 };
 const DEFAULT_PREFIX = "https://getbreakai.com/jp/?utm_source=go_link&utm_medium=referral&utm_campaign=";
@@ -22,9 +27,15 @@ const DEFAULT_PREFIX = "https://getbreakai.com/jp/?utm_source=go_link&utm_medium
 export async function onRequestGet(context) {
   const raw = String((context.params && context.params.slug) || 'yt').toLowerCase().trim();
   const slug = /^[a-z0-9_-]{1,32}$/.test(raw) ? raw : 'yt';
-  const dest = Object.prototype.hasOwnProperty.call(SLUG_MAP, slug)
+  let dest = Object.prototype.hasOwnProperty.call(SLUG_MAP, slug)
     ? SLUG_MAP[slug]
-    : (DEFAULT_PREFIX + encodeURIComponent(slug));
+    : '';
+  if (!dest && (slug === 'pin' || slug.startsWith('pin-'))) {
+    dest = `https://getbreakai.com/jp/?utm_source=pinterest&utm_medium=social&utm_campaign=go_${encodeURIComponent(slug)}`;
+  }
+  if (!dest) {
+    dest = DEFAULT_PREFIX + encodeURIComponent(slug);
+  }
 
   const reqUrl = new URL(context.request.url);
   const ic = reqUrl.searchParams.get('internal_check');

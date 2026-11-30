@@ -108,6 +108,34 @@ export async function onRequest(context) {
     return Response.redirect(dupTarget, 301);
   }
 
+  // Member Vault direct entry (/vault & /jp/vault -> 200 OK auto-open verified restore modal or unlocked Vault)
+  if (
+    context.request.method === 'GET' &&
+    (p === '/vault' || p === '/vault/' || p === '/vault.html' || p === '/jp/vault' || p === '/jp/vault/' || p === '/jp/vault.html')
+  ) {
+    const assetUrl = new URL('/jp/', url);
+    const baseResp = await context.env.ASSETS.fetch(new Request(assetUrl.toString(), context.request));
+    if (baseResp && baseResp.status === 200) {
+      const rw = new HTMLRewriter()
+        .on('head', {
+          element(el) {
+            el.prepend('<base href="/jp/">', { html: true });
+            el.append('<meta name="robots" content="noindex, nofollow">', { html: true });
+          },
+        })
+        .on('body', {
+          element(el) {
+            el.setAttribute('data-auto-open-vault', '1');
+          },
+        })
+        .transform(baseResp);
+      const vh = new Headers(rw.headers);
+      vh.set('X-Robots-Tag', 'noindex, nofollow');
+      vh.set('Cache-Control', 'no-store, max-age=0');
+      return new Response(rw.body, { status: 200, headers: vh });
+    }
+  }
+
   const isBlockedDotfile = p.startsWith('/.') && !p.startsWith('/.well-known/');
   const isBlockedPrefix = BLOCKED_PREFIXES.some((pre) => p === pre || p.startsWith(pre));
   if (BLOCKED_EXACT.has(p) || isBlockedDotfile || isBlockedPrefix) {
@@ -123,7 +151,20 @@ export async function onRequest(context) {
     });
   }
 
-  const resp = await context.next();
+  let resp = await context.next();
+
+  // Global Division 3 (GBA) Pinterest domain verification env slot (injected ONLY when env var is set)
+  const pinVerifyGba = String((context.env && context.env.PINTEREST_DOMAIN_VERIFY_GBA) || '').replace(/[^A-Za-z0-9_-]/g, '').trim();
+  const baseCt = String(resp.headers.get('Content-Type') || '').toLowerCase();
+  if (pinVerifyGba && context.request.method === 'GET' && resp.status === 200 && baseCt.includes('text/html')) {
+    resp = new HTMLRewriter()
+      .on('head', {
+        element(el) {
+          el.append(`<meta name="p:domain_verify" content="${pinVerifyGba}">`, { html: true });
+        },
+      })
+      .transform(resp);
+  }
 
   // Fail-Open Edge CRO Slot SSR — strictly GET /, /index.html, /jp, /jp/, /jp/index.html returning 200 text/html only
   if (context.request.method !== 'GET' || !CRO_TARGET_PATHS.has(p)) {

@@ -1419,7 +1419,7 @@ def build_hub_html(date_str: str, all_specs: list, is_root: bool = False) -> str
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&family=Shippori+Mincho:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700&family=Shippori+Mincho:wght@500;600;700&display=swap" rel="stylesheet">
   <script type="application/ld+json">
 {ld_json}
   </script>
@@ -1455,7 +1455,7 @@ def build_hub_html(date_str: str, all_specs: list, is_root: bool = False) -> str
       margin: 0;
       background: var(--pw-bg);
       color: var(--pw-ink);
-      font-family: 'Noto Sans JP', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
       font-size: 18px;
       line-height: 1.78;
       font-feature-settings: "palt" 1;
@@ -1490,7 +1490,7 @@ def build_hub_html(date_str: str, all_specs: list, is_root: bool = False) -> str
       flex-wrap: wrap;
     }}
     .pw-wordmark {{
-      font-family: 'Inter', 'Noto Sans JP', sans-serif;
+      font-family: 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
       font-size: 0.86rem;
       font-weight: 700;
       letter-spacing: 0.14em;
@@ -1519,7 +1519,7 @@ def build_hub_html(date_str: str, all_specs: list, is_root: bool = False) -> str
       border-bottom-color: var(--pw-ink);
     }}
     .pw-kicker {{
-      font-family: 'Inter', 'Noto Sans JP', sans-serif;
+      font-family: 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
       font-size: 0.75rem;
       font-weight: 600;
       letter-spacing: 0.1em;
@@ -1607,7 +1607,7 @@ def build_hub_html(date_str: str, all_specs: list, is_root: bool = False) -> str
       margin-bottom: 14px;
     }}
     .pw-table-title {{
-      font-family: 'Inter', 'Noto Sans JP', sans-serif;
+      font-family: 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
       font-size: 0.76rem;
       font-weight: 600;
       letter-spacing: 0.08em;
@@ -1766,7 +1766,7 @@ def build_hub_html(date_str: str, all_specs: list, is_root: bool = False) -> str
       cursor: pointer;
     }}
     .pw-step-counter {{
-      font-family: 'Inter', sans-serif;
+      font-family: 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
       font-size: 0.76rem;
       font-weight: 600;
       letter-spacing: 0.12em;
@@ -1834,7 +1834,7 @@ def build_hub_html(date_str: str, all_specs: list, is_root: bool = False) -> str
       gap: 12px;
     }}
     .pw-opt-num {{
-      font-family: 'Inter', sans-serif;
+      font-family: 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
       font-size: 0.75rem;
       font-weight: 600;
       letter-spacing: 0.08em;
@@ -1959,14 +1959,14 @@ def build_hub_html(date_str: str, all_specs: list, is_root: bool = False) -> str
       border-radius: 4px;
     }}
     .pw-ratio-ticker {{
-      font-family: 'Inter', 'Noto Sans JP', sans-serif;
+      font-family: 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
       font-size: 0.74rem;
       font-weight: 600;
       letter-spacing: 0.06em;
       color: var(--pw-muted);
     }}
     .pw-ratio-pct {{
-      font-family: 'Inter', sans-serif;
+      font-family: 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
       font-size: 1.55rem;
       font-weight: 700;
       color: var(--pw-ink);
@@ -1998,7 +1998,7 @@ def build_hub_html(date_str: str, all_specs: list, is_root: bool = False) -> str
       color: var(--pw-body);
     }}
     .pw-gated-badge {{
-      font-family: 'Inter', 'Noto Sans JP', sans-serif;
+      font-family: 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
       font-size: 0.74rem;
       font-weight: 600;
       letter-spacing: 0.06em;
@@ -2029,7 +2029,7 @@ def build_hub_html(date_str: str, all_specs: list, is_root: bool = False) -> str
       border-width: 1.5px;
     }}
     .pw-tier-kicker {{
-      font-family: 'Inter', 'Noto Sans JP', sans-serif;
+      font-family: 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
       font-size: 0.73rem;
       font-weight: 600;
       letter-spacing: 0.08em;
@@ -2183,6 +2183,136 @@ def build_hub_html(date_str: str, all_specs: list, is_root: bool = False) -> str
     body[data-cro-density="cro-pad-compact"] .pw-masthead {{ margin-bottom: 24px; padding-bottom: 14px; }}
     body[data-cro-density="cro-pad-airy"] .pw-shell {{ padding: 48px 28px 60px; }}
     body[data-cro-density="cro-pad-airy"] .pw-masthead {{ margin-bottom: 52px; padding-bottom: 24px; }}
+
+    /* === 2026-12-02 GBA JP PRIVATE WEALTH EDITORIAL LUXURY CRAFT LAYER === */
+    *, *::before, *::after {{ transition-property: none; }}
+    :root {{
+      --fs-h2: clamp(1.5rem, 3vw, 1.95rem);
+      --fs-body: 17px;
+      --fs-meta: 14px;
+    }}
+    html {{
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
+    }}
+    body, button, input, textarea, select {{
+      font-family: 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
+    }}
+    .pw-wordmark, .pw-submark, .pw-kicker, .pw-table-title, .pw-ratio-ticker, .pw-ratio-pct, .pw-signin-link, .pw-btn-primary {{
+      font-family: 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
+    }}
+    .pw-serif-h1, .pw-serif-h2, .pw-editorial-caption {{
+      font-family: 'Shippori Mincho', 'Noto Serif JP', 'Yu Mincho', serif;
+      text-wrap: balance;
+    }}
+    .pw-serif-h1 {{
+      font-size: clamp(1.85rem, 3.8vw, 2.55rem);
+      line-height: 1.38;
+      letter-spacing: -0.01em;
+    }}
+    .pw-masthead {{
+      align-items: center;
+      gap: 10px 16px;
+      padding-bottom: 16px;
+      margin-bottom: 32px;
+      border-bottom: 1px solid rgba(15, 23, 42, 0.10);
+    }}
+    .pw-brand-btn,
+    .pw-signin-link,
+    .pw-live-temp-pill,
+    .pw-btn-primary,
+    .pw-modal-close-btn,
+    .gba-manual-action-btn,
+    .gba-manual-jump-pill,
+    .gba-manual-pro-link,
+    .gba-manual-vip-link {{
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      transition-property: transform, opacity, background-color, border-color, box-shadow, color;
+      transition-duration: 180ms;
+      transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+    }}
+    .pw-brand-btn {{ padding: 6px 0; }}
+    .pw-signin-link {{ padding: 8px 4px; font-size: var(--fs-meta); }}
+    .pw-wordmark,
+    .pw-submark,
+    .pw-kicker,
+    .pw-live-temp-pill,
+    .pw-cta-caption,
+    .pw-table-title,
+    .pw-table-meta,
+    .pw-table-note,
+    .pw-sim-table th,
+    .pw-sim-table td,
+    .pw-legal-disclaimer {{
+      font-size: var(--fs-meta);
+      line-height: 1.6;
+    }}
+    .pw-live-temp-pill {{
+      padding: 8px 16px;
+      border-color: rgba(6, 95, 70, 0.22);
+    }}
+    .pw-btn-primary {{
+      border-radius: 10px;
+      font-size: var(--fs-body);
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08), 0 8px 20px -10px rgba(15, 44, 34, 0.28);
+    }}
+    .pw-btn-primary:active {{ transform: scale(0.985); }}
+    .pw-manifesto {{
+      max-width: 650px;
+      margin: 0 0 38px;
+    }}
+    .pw-manifesto p {{
+      font-size: var(--fs-body);
+      line-height: 1.88;
+      line-break: strict;
+      overflow-wrap: anywhere;
+      text-wrap: pretty;
+    }}
+    .pw-editorial-plate,
+    .pw-table-card,
+    .pw-step-card,
+    .pw-gate-card,
+    .pw-modal-dialog {{
+      border-radius: 14px;
+      border: 1px solid rgba(15, 23, 42, 0.10);
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 10px 26px -14px rgba(15, 23, 42, 0.10);
+    }}
+    .pw-table-scroll {{
+      position: relative;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      background:
+        linear-gradient(to right, #FFFFFF 28%, rgba(255,255,255,0)),
+        linear-gradient(to right, rgba(255,255,255,0), #FFFFFF 72%) 100% 0,
+        radial-gradient(farthest-side at 0 50%, rgba(15,23,42,0.10), rgba(15,23,42,0)),
+        radial-gradient(farthest-side at 100% 50%, rgba(15,23,42,0.12), rgba(15,23,42,0)) 100% 0;
+      background-repeat: no-repeat;
+      background-size: 28px 100%, 28px 100%, 10px 100%, 10px 100%;
+      background-attachment: local, local, scroll, scroll;
+    }}
+    .pw-sim-table {{ font-variant-numeric: tabular-nums; }}
+    @media (max-width: 768px) {{
+      .pw-shell {{ padding: 20px 18px 104px; }}
+      .pw-table-card::after {{
+        content: "左右にスワイプして25年比較データ全体を確認できます";
+        display: block;
+        margin-top: 8px;
+        font-size: 14px;
+        font-weight: 500;
+        color: #475569;
+      }}
+    }}
+    @media (prefers-reduced-motion: reduce) {{
+      *, *::before, *::after {{
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }}
+    }}
   </style>
 </head>
 <body>
@@ -3258,7 +3388,7 @@ def build_hub_html(date_str: str, all_specs: list, is_root: bool = False) -> str
       }} catch (_) {{}}
     }});
   </script>
-  <script defer src="/assets/dc-ux-addons.js?v=20261202share"></script>
+  <script defer src="/assets/dc-ux-addons.js?v=20261202craft"></script>
   <script defer src="/assets/dc-share-card.js?v=20261202share"></script>
   <script defer src="/assets/dc-vault-ui-wrapper.js?v=20261130p1c"></script>
 </body>

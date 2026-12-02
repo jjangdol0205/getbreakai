@@ -3499,6 +3499,13 @@ def main():
     with open(INDEXNOW_KEY_FILE, "w", encoding="utf-8") as f:
         f.write(INDEXNOW_KEY)
 
+    try:
+        import csp_externalize_gba
+        csp_externalize_gba.externalize_gba_site(sync_dist=True)
+    except Exception as csp_err:
+        print(f"[ERR] CSP externalizer failed: {csp_err}")
+        raise
+
     if "--ping-indexnow" in sys.argv:
         try:
             import requests

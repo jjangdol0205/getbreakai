@@ -85,6 +85,9 @@ copyText('yt-handle')
       "h_8b8d7c5c18cf": function (event) {
 selectPwOptionJp('scale', 1800)
       },
+      "h_8bda8bdeaa3b": function (event) {
+navigator.clipboard&&navigator.clipboard.writeText(location.href);this.textContent='Copied'
+      },
       "h_901e62566895": function (event) {
 openPwRestoreModalJp()
       },
@@ -183,6 +186,9 @@ return window.__gbaSubmitSubstackSubscribe(event, this, 'crwd-cybersecurity-pead
       "h_221d3a071fb9": function (event) {
 return window.__gbaSubmitSubstackSubscribe(event, this, 'smci-accounting-risk-warning.html');
       },
+      "h_2b14260de3ad": function (event) {
+event.preventDefault();var em=this.querySelector('input').value.trim();if(!em)return;fetch('https://api.truthofmarket.com/api/crm/register',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({div_code:'GBA',email:em,segment:'seo_article',metadata:{utm_content:'GBA_S2_PROOF_vA',article:'gba-s2-proof-2026-11-23.html'}})}).then(function(){alert('OK');});this.reset();
+      },
       "h_2d4ea523e3a5": function (event) {
 return window.__gbaSubmitSubstackSubscribe(event, this, 'fomc-cpi-iv-crush-strategy.html');
       },
@@ -216,8 +222,14 @@ return window.__gbaSubmitSubstackSubscribe(event, this, 'asml-euv-orders-semicon
       "h_75ddddc7ba86": function (event) {
 return window.__gbaSubmitSubstackSubscribe(event, this, 'nisa-quiet-barbell-essay.html');
       },
+      "h_7ee505195324": function (event) {
+event.preventDefault();var em=this.querySelector('input').value.trim();if(!em)return;fetch('https://api.truthofmarket.com/api/crm/register',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({div_code:'GBA',email:em,segment:'seo_article',metadata:{utm_content:'GBA_S2_PROOF_vA',article:'gba-s2-proof-2026-11-25.html'}})}).then(function(){alert('OK');});this.reset();
+      },
       "h_81913870a684": function (event) {
 return window.__gbaSubmitSubstackSubscribe(event, this, 'avgo-custom-ai-asic-8k-analysis.html');
+      },
+      "h_909d76079912": function (event) {
+event.preventDefault();var em=this.querySelector('input').value.trim();if(!em)return;fetch('https://api.truthofmarket.com/api/crm/register',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({div_code:'GBA',email:em,segment:'seo_article',metadata:{utm_content:'GBA_DEC_CRASH_RESILIENCE_vA',article:'gba-dec-crash-resilience-2026-11-30.html'}})}).then(function(){alert('OK');});this.reset();
       },
       "h_9a11a0d462ac": function (event) {
 return window.__gbaSubmitSubstackSubscribe(event, this, 'form4-insider-cluster-guide.html');
@@ -267,6 +279,9 @@ return window.__gbaSubmitSubstackSubscribe(event, this, 'meta-ai-capex-earnings-
       "h_ed5f0013c216": function (event) {
 return window.__gbaSubmitSubstackSubscribe(event, this, 'tradingview-pine-script-v5-atr-guide.html');
       },
+      "h_f2f2bb139d02": function (event) {
+event.preventDefault();var em=this.querySelector('input').value.trim();if(!em)return;fetch('https://api.truthofmarket.com/api/crm/register',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({div_code:'GBA',email:em,segment:'seo_article',metadata:{utm_content:'GBA_S2_PROOF_vA',article:'gba-s2-proof-2026-11-26.html'}})}).then(function(){alert('OK');});this.reset();
+      },
       "h_f8647a55aa64": function (event) {
 return window.__gbaSubmitSubstackSubscribe(event, this, 'us-stock-stop-loss-2percent-rule.html');
       }
@@ -276,18 +291,12 @@ return window.__gbaSubmitSubstackSubscribe(event, this, 'us-stock-stop-loss-2per
 onGbaManYenInput()
       }
     },
-    "change": {
-    },
-    "keydown": {
-    },
-    "keyup": {
-    },
-    "error": {
-    },
-    "focus": {
-    },
-    "blur": {
-    }
+    "change": {},
+    "keydown": {},
+    "keyup": {},
+    "error": {},
+    "focus": {},
+    "blur": {}
   };
 
   var CLICK_ACTIONS = {

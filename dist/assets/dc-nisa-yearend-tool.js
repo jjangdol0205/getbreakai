@@ -4,7 +4,7 @@
   function buildCleanShareUrl(rawUrl, extraParams) {
     var base = String(rawUrl || (window.location.origin + window.location.pathname));
     var u = new URL(base);
-    ['internal_check', 'owner_device', 'internal_test', 'smoke_test', 'nocache'].forEach(function (k) {
+    ['internal_check', 'owner_device', 'internal_test', 'smoke_test', 'nocache', 'utm_source', 'utm_medium', 'utm_campaign'].forEach(function (k) {
       u.searchParams.delete(k);
     });
     if (extraParams && typeof extraParams === 'object') {
@@ -26,9 +26,8 @@
         }
       }
     } catch (_) {}
-    if (vid) u.searchParams.set('ref', vid);
-    if (!u.searchParams.get('utm_source')) u.searchParams.set('utm_source', 'referral');
-    if (!u.searchParams.get('utm_medium')) u.searchParams.set('utm_medium', 'share');
+    var shortRef = String(vid || '').replace(/[^a-zA-Z0-9]/g, '').slice(-8);
+    if (shortRef) u.searchParams.set('ref', shortRef);
     return u.toString();
   }
   window.__dcBuildCleanShareUrl = buildCleanShareUrl;
@@ -104,11 +103,11 @@
         var remTxt = (document.getElementById('gbaOutRemTotal') || {}).textContent || '';
         triggerOneTouchShare(
           'GBA',
-          '2026年 新NISA 年末残余枠＆2027年簿価復活計算機 | GetBreakAI',
-          '今年の残余非課税枠（' + remTxt + '）と翌年1月の簿価枠復活を10秒確認：',
+          '新NISA 年末残り枠・来年復活枠チェック｜GetBreakAI',
+          '今年の新NISAの残り枠（' + remTxt + '）と来年の復活枠、すぐ計算できたから共有するね。',
           'https://getbreakai.com/jp/tools/nisa-year-end',
           document.getElementById('gbaSeasonalShareToast'),
-          '共有リンクをコピーしました（ご家族・ご友人へそのまま送れます）'
+          'リンクをコピーしました。LINEやメールにそのまま貼れます。'
         );
       });
     }

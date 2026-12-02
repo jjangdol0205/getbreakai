@@ -282,12 +282,11 @@
       var base = String(rawUrl || (global.location ? (global.location.origin + global.location.pathname) : '')).trim();
       var prof = getOrCreateVisitorProfile();
       var u = new URL(base);
-      ['internal_check', 'owner_device', 'internal_test', 'smoke_test', 'nocache'].forEach(function (k) {
+      ['internal_check', 'owner_device', 'internal_test', 'smoke_test', 'nocache', 'utm_source', 'utm_medium', 'utm_campaign'].forEach(function (k) {
         u.searchParams.delete(k);
       });
-      if (prof.visitor_id) u.searchParams.set('ref', prof.visitor_id);
-      if (!u.searchParams.get('utm_source')) u.searchParams.set('utm_source', 'referral');
-      if (!u.searchParams.get('utm_medium')) u.searchParams.set('utm_medium', 'share');
+      var shortRef = String((prof && prof.visitor_id) || '').replace(/[^a-zA-Z0-9]/g, '').slice(-8);
+      if (shortRef) u.searchParams.set('ref', shortRef);
       return u.toString();
     } catch (_) {
       return String(rawUrl || '');
@@ -332,6 +331,12 @@
   function trackFunnelEvent(div, eventName, extra) {
     if (isInternalOrBotTraffic()) return Promise.resolve({ ok: true, skipped: 'internal_test' });
     try {
+      if (div && typeof div === 'object') {
+        var objArg = div;
+        extra = objArg;
+        div = objArg.div_code || objArg.div || objArg.division || detectDivFromHost();
+        eventName = objArg.event_name || objArg.event_type || objArg.event || 'landing_view';
+      }
       var d = String(div || detectDivFromHost()).toUpperCase();
       var utm = captureUtmParams();
       var prof = getOrCreateVisitorProfile();

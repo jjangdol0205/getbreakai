@@ -55,15 +55,18 @@ def _extract_existing_static(csp_events_txt: str) -> tuple[dict[str, dict[str, s
 
 
 def _collect_html_files(root: pathlib.Path) -> list[pathlib.Path]:
+    skip_names = {"yt_ig_setup_studio.html"}
     files: list[pathlib.Path] = []
-    # Root HTML pages
+    # Root HTML pages (public only)
     for p in sorted(root.glob("*.html")):
-        files.append(p)
+        if p.name not in skip_names:
+            files.append(p)
     # /jp/ and /jp/guides/ and any nested under /jp/
     jp_dir = root / "jp"
     if jp_dir.exists():
         for p in sorted(jp_dir.rglob("*.html")):
-            files.append(p)
+            if p.name not in skip_names:
+                files.append(p)
     return files
 
 

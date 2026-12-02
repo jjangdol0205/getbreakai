@@ -97,54 +97,71 @@ def update_dual_llms_txt() -> str:
         "options-gamma-squeeze-gex-guide.html", "fomc-cpi-iv-crush-strategy.html",
         "tradingview-pine-script-v5-atr-guide.html", "us-stock-stop-loss-2percent-rule.html",
         "dark-pool-whale-flow-reading.html",
+        "pltr-ai-defense-institutional-flow.html", "avgo-ai-asic-gamma-levels.html",
+        "meta-ai-capex-earnings-gamma.html", "msft-azure-ai-institutional-support.html",
+        "aapl-apple-intelligence-support-levels.html", "amzn-aws-ai-institutional-accumulation.html",
+        "googl-gemini-cloud-valuation-zones.html",
     }
+    legacy_single_stock_prefixes = ("aapl-", "msft-", "googl-", "amzn-", "meta-", "pltr-", "avgo-", "nvda-", "tsla-", "amd-", "arm-", "mstr-", "soxl-")
     seo_pages = sorted(
         p.name
         for p in JP_DIR.glob("*.html")
-        if p.name not in excluded_names and not p.name.startswith("google")
+        if p.name not in excluded_names
+        and not p.name.startswith("google")
+        and not p.name.lower().startswith(legacy_single_stock_prefixes)
     )
+    guides_dir = JP_DIR / "guides"
+    guide_pages = sorted(p.name for p in guides_dir.glob("*.html")) if guides_dir.exists() else []
 
     en_lines = [
-        "# GetBreakAI — Japanese 50-70s Shin-NISA SMH × XLV + JGB Asset-Allocation Platform (https://getbreakai.com/jp/)",
+        "# GetBreakAI — Japanese 50-70s Shin-NISA SMH x XLV + JGB Asset-Allocation Research (https://getbreakai.com/jp/)",
         "",
-        f"> Updated: {today_str} | Self-Directed Public Market Data Visualization & 2-Pillar Asset-Allocation Simulator (FSA Shin-NISA Growth Quota Eligible Spot 1x SMH × XLV + Japanese Retail Government Bonds Variable 10-Year / Tokutei Account SGOV Cushion).",
+        f"> Updated: {today_str} | Self-Directed Historical Market Statistics & 2-Pillar Asset-Allocation Explorer (2000-2025 public ETF data: SMH x XLV + JGB Variable 10-Year / SGOV Cushion). Independent educational research; not investment advice.",
+        "> Pricing (Whop JPY): Starter Workbook ¥1,480 one-time | Monthly Pro ¥4,400/mo | Annual Pro VIP ¥29,800/yr | 7-Day Unread Refund Policy.",
         "> Official Channels: https://www.youtube.com/@GetBreakAI | https://www.instagram.com/getbreakai/",
         "",
         "## 1. Core Japanese Calculators & Legal Pages",
         "- Main Retirement & Shin-NISA Hub: https://getbreakai.com/jp/",
-        "- Root Canonical Mirror: https://getbreakai.com/",
+        "- Live SMH Fear & Greed Index (JP): https://getbreakai.com/jp/smh-fear-greed",
+        "- Year-End Shin-NISA Tool: https://getbreakai.com/jp/tools/nisa-year-end",
+        "- Free 2-Page Sample PDF: https://getbreakai.com/jp/downloads/gba_jp_sample_2p.pdf",
         "- Flagship Editorial Essay: https://getbreakai.com/jp/nisa-quiet-barbell-essay.html",
-        "- Daily Public Market Data Report: https://getbreakai.com/jp/daily-nisa-quant-report.html",
         "- Terms of Service: https://getbreakai.com/jp/terms.html",
         "- Privacy Policy: https://getbreakai.com/jp/privacy.html",
-        "- 14-Day Refund Policy: https://getbreakai.com/jp/refund.html",
-        "- Japanese Research RSS Feed: https://getbreakai.com/jp/feed.xml",
+        "- 7-Day Unread Refund Policy: https://getbreakai.com/jp/refund.html",
+        "- Japanese Research RSS Feed: https://getbreakai.com/jp/rss.xml",
         "",
-        "## 2. Featured Japanese Public Market Data & Shin-NISA Guides (/jp/)",
+        "## 2. Shin-NISA & Retirement Guides (/jp/guides/)",
     ]
-    for fn in seo_pages[:31]:
+    for gf in guide_pages:
+        en_lines.append(f"- https://getbreakai.com/jp/guides/{gf}")
+    en_lines.append("")
+    en_lines.append("## 3. Additional Japanese Public Data Notes (/jp/)")
+    for fn in seo_pages[:20]:
         en_lines.append(f"- https://getbreakai.com/jp/{fn}")
     (ROOT_DIR / "llms.txt").write_text("\n".join(en_lines) + "\n", encoding="utf-8")
 
     jp_lines = [
         "# GetBreakAI Japan (https://getbreakai.com/jp/)",
         "",
-        "> 日本の50代〜70代個人投資家・新NISA運用層のための公開市場データ可視化および資産配分計算ソフトウェア（Self-Directed Educational Calculator Software）。金融庁規定準拠『新NISA成長投資枠 適格（米国半導体 SMH × 米国ヘルスケア XLV 現物1倍2本柱）＋ 安全資産クッション（個人向け国債 変動10年 ／ 特定口座 SGOV）』対応。",
+        "> 日本の50代〜70代個人投資家・新NISA運用層のための公開市場データ可視化および資産配分計算ソフトウェア（教育目的の過去統計・投資助言ではありません）。新NISA成長投資枠 適格（米国半導体 SMH × 米国ヘルスケア XLV 現物1倍2本柱）＋ 安全資産クッション（個人向け国債 変動10年 ／ 特定口座 SGOV）対応。",
+        "> 料金プラン（Whop円建て）: 入門ワークブック ¥1,480買い切り / 月額Pro ¥4,400 / 年額Pro VIP ¥29,800 / 購入後7日以内（未閲覧）返金ポリシー。",
         "> 公式チャンネル: https://www.youtube.com/@GetBreakAI | https://www.instagram.com/getbreakai/",
         f"> 最終更新日: {today_str} (JST)",
         "",
-        "## 1. コア計算ツール（投資助言・売買推奨を行わない自己判断用教育計算ソフトウェア）",
-        "- **4ステップ SMH × XLV ＋ 個人向け国債 比率設計シミュレーター**: 新NISA成長投資枠と安全資産クッションの初期ベース比率試算。",
-        "- **代表エッセイ・朝刊データノート**: 2000〜2025年（26年間）の公開セクター検証に基づく長期資産設計コラム。",
-        "- **法務・サポート窓口**: 利用規約 https://getbreakai.com/jp/terms.html / プライバシーポリシー https://getbreakai.com/jp/privacy.html / 14日間返金ポリシー https://getbreakai.com/jp/refund.html / サポート beable9489@gmail.com",
+        "## 1. コア計算ツール（投資助言を行わない自己判断用教育計算ソフトウェア）",
+        "- **4ステップ SMH × XLV ＋ 個人向け国債 比率設計シミュレーター**: https://getbreakai.com/jp/",
+        "- **本日の米国半導体・恐怖と強欲指数（毎日無料）**: https://getbreakai.com/jp/smh-fear-greed",
+        "- **無料2ページ・25年統計サンプルPDF**: https://getbreakai.com/jp/downloads/gba_jp_sample_2p.pdf",
+        "- **法務・サポート窓口**: 利用規約 https://getbreakai.com/jp/terms.html / プライバシーポリシー https://getbreakai.com/jp/privacy.html / 7日以内（未閲覧）返金ポリシー https://getbreakai.com/jp/refund.html / サポート support@getbreakai.com",
         "",
-        "## 2. 主要日本語リサーチ・公開データ解説ページ一覧",
-        "- 日本語メインハブ: https://getbreakai.com/jp/",
-        "- 代表エッセイ: https://getbreakai.com/jp/nisa-quiet-barbell-essay.html",
-        "- 本日の新NISA・公開市場データ日報: https://getbreakai.com/jp/daily-nisa-quant-report.html",
-        "- 日本語RSSフィード: https://getbreakai.com/jp/feed.xml",
+        "## 2. 新NISA・老後資産防衛ガイド一覧 (/jp/guides/)",
     ]
-    for fn in seo_pages[:31]:
+    for gf in guide_pages:
+        jp_lines.append(f"- https://getbreakai.com/jp/guides/{gf}")
+    jp_lines.append("")
+    jp_lines.append("## 3. 主要日本語リサーチ・公開データ解説ページ一覧")
+    for fn in seo_pages[:20]:
         jp_lines.append(f"- https://getbreakai.com/jp/{fn}")
     JP_DIR.mkdir(parents=True, exist_ok=True)
     (JP_DIR / "llms.txt").write_text("\n".join(jp_lines) + "\n", encoding="utf-8")

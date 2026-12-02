@@ -1,35 +1,42 @@
 # GetBreakAI Japan (https://getbreakai.com/jp/)
 
-> 日本の50代〜70代個人投資家・新NISA運用層のための公開市場データ可視化および資産配分計算ソフトウェア（Self-Directed Educational Calculator Software）。金融庁規定準拠『新NISA成長投資枠 適格（米国半導体 SMH × 米国ヘルスケア XLV 現物1倍2本柱）＋ 安全資産クッション（個人向け国債 変動10年 ／ 特定口座 SGOV）』対応。
+> 日本の50代〜70代個人投資家・新NISA運用層のための公開市場データ可視化および資産配分計算ソフトウェア（教育目的の過去統計・投資助言ではありません）。新NISA成長投資枠 適格（米国半導体 SMH × 米国ヘルスケア XLV 現物1倍2本柱）＋ 安全資産クッション（個人向け国債 変動10年 ／ 特定口座 SGOV）対応。
+> 料金プラン（Whop円建て）: 入門ワークブック ¥1,480買い切り / 月額Pro ¥4,400 / 年額Pro VIP ¥29,800 / 購入後7日以内（未閲覧）返金ポリシー。
 > 公式チャンネル: https://www.youtube.com/@GetBreakAI | https://www.instagram.com/getbreakai/
 > 最終更新日: 2026-12-02 (JST)
 
-## 1. コア計算ツール（投資助言・売買推奨を行わない自己判断用教育計算ソフトウェア）
-- **4ステップ SMH × XLV ＋ 個人向け国債 比率設計シミュレーター**: 新NISA成長投資枠と安全資産クッションの初期ベース比率試算。
-- **代表エッセイ・朝刊データノート**: 2000〜2025年（26年間）の公開セクター検証に基づく長期資産設計コラム。
-- **法務・サポート窓口**: 利用規約 https://getbreakai.com/jp/terms.html / プライバシーポリシー https://getbreakai.com/jp/privacy.html / 14日間返金ポリシー https://getbreakai.com/jp/refund.html / サポート beable9489@gmail.com
+## 1. コア計算ツール（投資助言を行わない自己判断用教育計算ソフトウェア）
+- **4ステップ SMH × XLV ＋ 個人向け国債 比率設計シミュレーター**: https://getbreakai.com/jp/
+- **本日の米国半導体・恐怖と強欲指数（毎日無料）**: https://getbreakai.com/jp/smh-fear-greed
+- **無料2ページ・25年統計サンプルPDF**: https://getbreakai.com/jp/downloads/gba_jp_sample_2p.pdf
+- **法務・サポート窓口**: 利用規約 https://getbreakai.com/jp/terms.html / プライバシーポリシー https://getbreakai.com/jp/privacy.html / 7日以内（未閲覧）返金ポリシー https://getbreakai.com/jp/refund.html / サポート support@getbreakai.com
 
-## 2. 主要日本語リサーチ・公開データ解説ページ一覧
-- 日本語メインハブ: https://getbreakai.com/jp/
-- 代表エッセイ: https://getbreakai.com/jp/nisa-quiet-barbell-essay.html
-- 本日の新NISA・公開市場データ日報: https://getbreakai.com/jp/daily-nisa-quant-report.html
-- 日本語RSSフィード: https://getbreakai.com/jp/feed.xml
-- https://getbreakai.com/jp/aapl-apple-intelligence-cycle-gex.html
+## 2. 新NISA・老後資産防衛ガイド一覧 (/jp/guides/)
+- https://getbreakai.com/jp/guides/50s-1000man-nisa-drawdown-study.html
+- https://getbreakai.com/jp/guides/50s-1800man-nisa-full-limit-study.html
+- https://getbreakai.com/jp/guides/50s-500man-nisa-allocation-study.html
+- https://getbreakai.com/jp/guides/60s-1000man-retirement-cushion.html
+- https://getbreakai.com/jp/guides/60s-1800man-nisa-withdrawal-math.html
+- https://getbreakai.com/jp/guides/60s-3000man-nisa-tokutei-split.html
+- https://getbreakai.com/jp/guides/70s-3000man-jgb-variable10-compare.html
+- https://getbreakai.com/jp/guides/index.html
+- https://getbreakai.com/jp/guides/rakuten-sbi-limit-order-basics.html
+- https://getbreakai.com/jp/guides/sgov-monthly-distribution-tokutei-account.html
+- https://getbreakai.com/jp/guides/shinnisa-1200man-growth-limit-etf.html
+- https://getbreakai.com/jp/guides/smh-fear-greed-index-history-jp.html
+- https://getbreakai.com/jp/guides/stock-drop-yen-surge-defense-study.html
+- https://getbreakai.com/jp/guides/us-etf-dividend-10pct-tax-nisa.html
+
+## 3. 主要日本語リサーチ・公開データ解説ページ一覧
 - https://getbreakai.com/jp/ai-datacenter-power-stocks-2026.html
-- https://getbreakai.com/jp/amzn-aws-margin-expansion-pead.html
 - https://getbreakai.com/jp/archive.html
 - https://getbreakai.com/jp/asml-euv-orders-semiconductor-cycle.html
-- https://getbreakai.com/jp/avgo-custom-ai-asic-8k-analysis.html
 - https://getbreakai.com/jp/ceg-nuclear-ai-power-8k-contract.html
 - https://getbreakai.com/jp/crwd-cybersecurity-pead-drift.html
 - https://getbreakai.com/jp/daily-nisa-quant-report.html
 - https://getbreakai.com/jp/form4-insider-cluster-guide.html
-- https://getbreakai.com/jp/googl-search-cloud-ai-valuation.html
 - https://getbreakai.com/jp/lly-form4-insider-cluster-buy.html
-- https://getbreakai.com/jp/meta-ai-capex-earnings-nlp.html
-- https://getbreakai.com/jp/msft-azure-ai-copilot-sec-8k.html
 - https://getbreakai.com/jp/nisa-quiet-barbell-essay.html
-- https://getbreakai.com/jp/pltr-insider-buying-analysis.html
 - https://getbreakai.com/jp/sec-8k-japanese-ai-guide.html
 - https://getbreakai.com/jp/semiconductor-cycle-truthofmarket-guide.html
 - https://getbreakai.com/jp/shin-nisa-us-stock-atr-risk-management.html

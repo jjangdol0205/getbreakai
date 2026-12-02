@@ -2557,31 +2557,31 @@ def build_hub_html(date_str: str, all_specs: list, is_root: bool = False) -> str
           </div>
         </div>
 
-        <!-- Screen 2 無料2pサンプルPDF（無料統計結果の直下に上方配置・Screen 0離脱防止） -->
-        <div id="gbaScreen2SamplePdfBox" style="margin-top:18px;padding:14px 16px;background:#F3F8F5;border:1.5px solid #065F46;border-radius:8px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">
-          <div style="font-size:0.88rem;color:#0F172A;line-height:1.55;max-width:490px;">
-            <strong>無料2ページ・サンプルPDFを先に確認：</strong> 2000&ndash;2025年危機別比較表と楽天・SBI証券の口座区分ダイジェスト（登録不要・無料）
-          </div>
-          <a href="/jp/downloads/gba_jp_sample_2p.pdf" target="_blank" rel="noopener" id="btnGbaScreen2SamplePdf" class="pw-btn-primary" style="background:#FFFFFF;color:#065F46;border:1.5px solid #065F46;padding:10px 16px;min-height:46px;font-size:0.88rem;text-decoration:none;">
-            無料2pサンプルPDFを見る &rarr;
-          </a>
-        </div>
-
-        <!-- Frictionless 1-Line Passwordless Email Box Directly Below Free Summary -->
-        <div id="gba-jp-passwordless-signup" style="margin-top:24px; padding-top:20px; border-top:1px solid var(--pw-border);">
-          <div class="pw-kicker" style="margin-bottom:6px;">FREE MORNING RESEARCH NOTES &middot; パスワード不要・1クリック解除OK</div>
-          <h3 class="pw-serif-h2" style="font-size:1.25rem; margin-bottom:6px;">この統計要約を保存し、朝刊リサーチノートを受け取る（無料）</h3>
-          <p style="margin:0;color:var(--pw-body);font-size:0.9rem;">
-            メールアドレスを入力すると、上の過去統計比較要約をいつでも再表示でき、教育目的の朝刊市場データノートを無料でお届けします。
+        <!-- Frictionless 1-Line Passwordless Email Box Directly Below Free Summary (First Viewport) -->
+        <div id="gba-jp-passwordless-signup" style="margin-top:16px;padding:18px 18px;background:#F3F8F5;border:1.5px solid #065F46;border-radius:10px;">
+          <div class="pw-kicker" style="margin-bottom:4px;color:#065F46;">3秒無料保存 &middot; 楽天・SBI ¥0 安全注文マニュアルPDF ＋ 朝の資産守り倶楽部</div>
+          <h3 class="pw-serif-h2" style="font-size:1.2rem;margin:0 0 6px;">診断結果の保存 ＋ 楽天・SBI ¥0 安全注文マニュアルPDFを無料で受け取る</h3>
+          <p style="margin:0 0 12px;color:var(--pw-body);font-size:0.88rem;">
+            メールアドレスのみで、上の新NISA過去統計要約と「楽天・SBI ¥0 安全注文マニュアルPDF」を無料でお届けし、「朝の資産守り倶楽部」ノートを配信します（パスワード不要・1クリック解除OK）。
           </p>
           <form class="pw-email-form gba-jp-signup-form" id="gba-jp-club-form" onsubmit="return submitPwFreeGateJp(event)" novalidate>
             <input type="text" id="gba-jp-club-hp" name="website_hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none;">
             <input type="email" id="gba-jp-club-email" class="pw-email-input" required autocomplete="email" placeholder="メールアドレスを入力（例: yamada@example.jp）" aria-label="メールアドレス">
             <button type="submit" id="gba-jp-club-submit" class="pw-btn-primary pw-btn-emerald">
-              無料で保存・購読する &rarr;
+              診断結果＋安全注文マニュアルPDFを無料で受け取る &rarr;
             </button>
           </form>
           <div id="pwGateStatusJp" role="status" aria-live="polite" style="display:none;margin-top:10px;font-size:0.88rem;color:#065F46;font-weight:600;"></div>
+        </div>
+
+        <!-- Screen 2 無料2pサンプルPDF -->
+        <div id="gbaScreen2SamplePdfBox" style="margin-top:14px;padding:12px 14px;background:#FFFFFF;border:1px solid #CBD5E1;border-radius:8px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">
+          <div style="font-size:0.86rem;color:#0F172A;line-height:1.55;max-width:490px;">
+            <strong>無料2ページ・サンプルPDFを先に確認：</strong> 2000&ndash;2025年危機別比較表と楽天・SBI証券の口座区分ダイジェスト（登録不要・無料）
+          </div>
+          <a href="/jp/downloads/gba_jp_sample_2p.pdf" target="_blank" rel="noopener" id="btnGbaScreen2SamplePdf" class="pw-btn-primary" style="background:#FFFFFF;color:#065F46;border:1.5px solid #065F46;padding:8px 14px;min-height:44px;font-size:0.86rem;text-decoration:none;">
+            無料2pサンプルPDFを見る &rarr;
+          </a>
         </div>
       </div>
     </section>

@@ -201,6 +201,9 @@ return window.__gbaSubmitSubstackSubscribe(event, this, 'aapl-apple-intelligence
       "h_487e3664e516": function (event) {
 return window.__gbaSubmitSubstackSubscribe(event, this, 'arm-royalty-expansion-gamma-wall.html');
       },
+      "h_5509daf9d1ae": function (event) {
+event.preventDefault();var em=this.querySelector('input').value.trim();if(!em)return;fetch('https://api.truthofmarket.com/api/crm/register',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({div_code:'GBA',email:em,segment:'seo_article',metadata:{utm_content:'GBA_DEC_CRASH_RESILIENCE_vA',article:'gba-dec-crash-resilience-2026-12-03.html'}})}).then(function(){alert('OK');});this.reset();
+      },
       "h_56b3504b5989": function (event) {
 return window.__gbaSubmitSubstackSubscribe(event, this, 'unh-defensive-healthcare-insider-buy.html');
       },

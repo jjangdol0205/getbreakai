@@ -125,10 +125,10 @@ def update_dual_llms_txt() -> str:
         "- Live SMH Fear & Greed Index (JP): https://getbreakai.com/jp/smh-fear-greed",
         "- Year-End Shin-NISA Tool: https://getbreakai.com/jp/tools/nisa-year-end",
         "- Free 2-Page Sample PDF: https://getbreakai.com/jp/downloads/gba_jp_sample_2p.pdf",
-        "- Flagship Editorial Essay: https://getbreakai.com/jp/nisa-quiet-barbell-essay.html",
-        "- Terms of Service: https://getbreakai.com/jp/terms.html",
-        "- Privacy Policy: https://getbreakai.com/jp/privacy.html",
-        "- 7-Day Unread Refund Policy: https://getbreakai.com/jp/refund.html",
+        "- Flagship Editorial Essay: https://getbreakai.com/jp/nisa-quiet-barbell-essay",
+        "- Terms of Service: https://getbreakai.com/jp/terms",
+        "- Privacy Policy: https://getbreakai.com/jp/privacy",
+        "- 7-Day Unread Refund Policy: https://getbreakai.com/jp/refund",
         "- Japanese Research RSS Feed: https://getbreakai.com/jp/rss.xml",
         "",
         "## 2. Shin-NISA & Retirement Guides (/jp/guides/)",
@@ -153,7 +153,7 @@ def update_dual_llms_txt() -> str:
         "- **4ステップ SMH × XLV ＋ 個人向け国債 比率設計シミュレーター**: https://getbreakai.com/jp/",
         "- **本日の米国半導体・恐怖と強欲指数（毎日無料）**: https://getbreakai.com/jp/smh-fear-greed",
         "- **無料2ページ・25年統計サンプルPDF**: https://getbreakai.com/jp/downloads/gba_jp_sample_2p.pdf",
-        "- **法務・サポート窓口**: 利用規約 https://getbreakai.com/jp/terms.html / プライバシーポリシー https://getbreakai.com/jp/privacy.html / 7日以内（未閲覧）返金ポリシー https://getbreakai.com/jp/refund.html / サポート support@getbreakai.com",
+        "- **法務・サポート窓口**: 利用規約 https://getbreakai.com/jp/terms / プライバシーポリシー https://getbreakai.com/jp/privacy / 7日以内（未閲覧）返金ポリシー https://getbreakai.com/jp/refund / サポート support@getbreakai.com",
         "",
         "## 2. 新NISA・老後資産防衛ガイド一覧 (/jp/guides/)",
     ]
@@ -218,7 +218,8 @@ def main() -> int:
     day_ord = datetime.date.today().toordinal()
     theme = JP_DAILY_THEMES[day_ord % len(JP_DAILY_THEMES)]
     target_slug = theme["slug"] if (JP_DIR / theme["slug"]).exists() else "daily-nisa-quant-report.html"
-    canonical_url = f"https://getbreakai.com/jp/{target_slug}"
+    clean_target_slug = target_slug[:-5] if target_slug.endswith(".html") else target_slug
+    canonical_url = f"https://getbreakai.com/jp/{clean_target_slug}"
     title = f"【朝の資産防衛レター {as_of}】{theme['title_prefix']}"
 
     nodes = [

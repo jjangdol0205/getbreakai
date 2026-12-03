@@ -63,17 +63,17 @@ def build_rss_feeds(date_str, outbox_dir, snap):
         (
             "新NISA成長投資枠「米国半導体（SMH）× 米国ヘルスケア（XLV）」2本柱の考え方",
             "半導体（SMH）の成長力とヘルスケア（XLV）の下落耐性を組み合わせ、生活防衛クッションは個人向け国債（変動10年）で守る26年検証データを公開しています。",
-            "https://getbreakai.com/jp/nisa-quiet-barbell-essay.html",
+            "https://getbreakai.com/jp/nisa-quiet-barbell-essay",
         ),
         (
             "新NISA（年間360万円・生涯1,800万円）と個人向け国債（変動10年）の安全な使い分け",
             "毎月分配型ETF（SGOV等）は金融庁規定により特定口座区分となります。日本居住の50〜70代に適した2本柱＋安全資産設計ガイドはこちら。",
-            "https://getbreakai.com/jp/shin-nisa-us-stock-atr-risk-management.html",
+            "https://getbreakai.com/jp/shin-nisa-us-stock-atr-risk-management",
         ),
         (
             f"朝の資産守り＆新NISA公開データ日報 ({date_str})",
             "毎朝の市場温度（0〜100）と SMH × XLV セクター比率を静かに確認できる公開データノートを更新しました。",
-            "https://getbreakai.com/jp/daily-nisa-quant-report.html",
+            "https://getbreakai.com/jp/daily-nisa-quant-report",
         ),
     ]
     x_items_xml = []
@@ -120,7 +120,7 @@ def build_rss_feeds(date_str, outbox_dir, snap):
     ])
     article_items_xml = []
     for fn in seo_files[:20]:
-        url = f"https://getbreakai.com/jp/{fn}"
+        url = f"https://getbreakai.com/jp/{fn[:-5] if str(fn).endswith(\'.html\') else fn[:-5] if str(fn[:-5] if str(fn).endswith(\'.html\') else fn).endswith(\'.html\') else fn[:-5] if str(fn).endswith(\'.html\') else fn[:-5] if str(fn[:-5] if str(fn).endswith(\'.html\') else fn[:-5] if str(fn[:-5] if str(fn).endswith(\'.html\') else fn).endswith(\'.html\') else fn[:-5] if str(fn).endswith(\'.html\') else fn).endswith(\'.html\') else fn[:-5] if str(fn).endswith(\'.html\') else fn[:-5] if str(fn[:-5] if str(fn).endswith(\'.html\') else fn).endswith(\'.html\') else fn[:-5] if str(fn).endswith(\'.html\') else fn[:-5] if str(fn[:-5] if str(fn).endswith(\'.html\') else fn[:-5] if str(fn[:-5] if str(fn).endswith(\'.html\') else fn).endswith(\'.html\') else fn[:-5] if str(fn).endswith(\'.html\') else fn[:-5] if str(fn[:-5] if str(fn).endswith(\'.html\') else fn[:-5] if str(fn[:-5] if str(fn).endswith(\'.html\') else fn).endswith(\'.html\') else fn[:-5] if str(fn).endswith(\'.html\') else fn).endswith(\'.html\') else fn[:-5] if str(fn).endswith(\'.html\') else fn[:-5] if str(fn[:-5] if str(fn).endswith(\'.html\') else fn).endswith(\'.html\') else fn[:-5] if str(fn).endswith(\'.html\') else fn).endswith(\'.html\') else fn[:-5] if str(fn).endswith(\'.html\') else fn[:-5] if str(fn[:-5] if str(fn).endswith(\'.html\') else fn).endswith(\'.html\') else fn[:-5] if str(fn).endswith(\'.html\') else fn[:-5] if str(fn[:-5] if str(fn).endswith(\'.html\') else fn[:-5] if str(fn[:-5] if str(fn).endswith(\'.html\') else fn).endswith(\'.html\') else fn[:-5] if str(fn).endswith(\'.html\') else fn).endswith(\'.html\') else fn[:-5] if str(fn).endswith(\'.html\') else fn[:-5] if str(fn[:-5] if str(fn).endswith(\'.html\') else fn).endswith(\'.html\') else fn[:-5] if str(fn).endswith(\'.html\') else fn}"
         slug_title = fn.replace(".html", "").replace("-", " ").upper()
         article_items_xml.append(f"""    <item>
       <title>【新NISA・老後資産配分データ】{escape(slug_title)} — SMH × XLV ＋ 個人向け国債 公開データ研究 ({date_str}更新)</title>

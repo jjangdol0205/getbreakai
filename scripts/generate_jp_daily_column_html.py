@@ -84,7 +84,7 @@ def generate_daily_jp_column() -> str:
             f'<td style="color:#047857;font-weight:700;">{acct_role}</td></tr>\n'
         )
 
-    canonical_url = "https://getbreakai.com/jp/daily-nisa-quant-report.html"
+    canonical_url = "https://getbreakai.com/jp/daily-nisa-quant-report"
     title = f"【朝の資産守り＆新NISA公開データ日報 {today_iso}】新NISA成長投資枠（SMH × XLV）＋個人向け国債（変動10年）2本柱配分ガイド"
     desc = f"{today_iso}更新：ドル円({usdjpy:.1f}円)参照の公開市場データと{FSA_HYBRID_PHRASE_JP}に基づく非課税(0%)・安全資産の区分整理。"
 

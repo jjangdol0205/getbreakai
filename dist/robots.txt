@@ -1,6 +1,7 @@
 User-agent: *
 Allow: /
 Disallow: /.git/
+Disallow: /go/
 Disallow: /.env
 Disallow: /api/
 Disallow: /products/
@@ -30,3 +31,4 @@ Allow: /
 Sitemap: https://getbreakai.com/sitemap.xml
 
 # DaumWebMasterTool: READY_FOR_PIN_INJECTION
+Sitemap: https://getbreakai.com/jp/sitemap.xml

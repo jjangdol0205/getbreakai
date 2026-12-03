@@ -9,29 +9,29 @@
 - **4ステップ SMH × XLV ＋ 個人向け国債 比率設計シミュレーター**: https://getbreakai.com/jp/
 - **本日の米国半導体・恐怖と強欲指数（毎日無料）**: https://getbreakai.com/jp/smh-fear-greed
 - **無料2ページ・25年統計サンプルPDF**: https://getbreakai.com/jp/downloads/gba_jp_sample_2p.pdf
-- **法務・サポート窓口**: 利用規約 https://getbreakai.com/jp/terms.html / プライバシーポリシー https://getbreakai.com/jp/privacy.html / 7日以内（未閲覧）返金ポリシー https://getbreakai.com/jp/refund.html / サポート support@getbreakai.com
+- **法務・サポート窓口**: 利用規約 https://getbreakai.com/jp/terms / プライバシーポリシー https://getbreakai.com/jp/privacy / 7日以内（未閲覧）返金ポリシー https://getbreakai.com/jp/refund / サポート support@getbreakai.com
 
 ## 2. 新NISA・老後資産防衛ガイド一覧 (/jp/guides/)
-- https://getbreakai.com/jp/guides/50s-1000man-nisa-drawdown-study.html
-- https://getbreakai.com/jp/guides/50s-1800man-nisa-full-limit-study.html
-- https://getbreakai.com/jp/guides/50s-500man-nisa-allocation-study.html
-- https://getbreakai.com/jp/guides/60s-1000man-retirement-cushion.html
-- https://getbreakai.com/jp/guides/60s-1800man-nisa-withdrawal-math.html
-- https://getbreakai.com/jp/guides/60s-3000man-nisa-tokutei-split.html
-- https://getbreakai.com/jp/guides/70s-3000man-jgb-variable10-compare.html
-- https://getbreakai.com/jp/guides/index.html
-- https://getbreakai.com/jp/guides/rakuten-sbi-limit-order-basics.html
-- https://getbreakai.com/jp/guides/sgov-monthly-distribution-tokutei-account.html
-- https://getbreakai.com/jp/guides/shinnisa-1200man-growth-limit-etf.html
-- https://getbreakai.com/jp/guides/smh-fear-greed-index-history-jp.html
-- https://getbreakai.com/jp/guides/stock-drop-yen-surge-defense-study.html
-- https://getbreakai.com/jp/guides/us-etf-dividend-10pct-tax-nisa.html
+- https://getbreakai.com/jp/guides/50s-1000man-nisa-drawdown-study
+- https://getbreakai.com/jp/guides/50s-1800man-nisa-full-limit-study
+- https://getbreakai.com/jp/guides/50s-500man-nisa-allocation-study
+- https://getbreakai.com/jp/guides/60s-1000man-retirement-cushion
+- https://getbreakai.com/jp/guides/60s-1800man-nisa-withdrawal-math
+- https://getbreakai.com/jp/guides/60s-3000man-nisa-tokutei-split
+- https://getbreakai.com/jp/guides/70s-3000man-jgb-variable10-compare
+- https://getbreakai.com/jp/guides/
+- https://getbreakai.com/jp/guides/rakuten-sbi-limit-order-basics
+- https://getbreakai.com/jp/guides/sgov-monthly-distribution-tokutei-account
+- https://getbreakai.com/jp/guides/shinnisa-1200man-growth-limit-etf
+- https://getbreakai.com/jp/guides/smh-fear-greed-index-history-jp
+- https://getbreakai.com/jp/guides/stock-drop-yen-surge-defense-study
+- https://getbreakai.com/jp/guides/us-etf-dividend-10pct-tax-nisa
 
 ## 3. 主要日本語リサーチ・公開データ解説ページ一覧
-- https://getbreakai.com/jp/archive.html
-- https://getbreakai.com/jp/daily-nisa-quant-report.html
-- https://getbreakai.com/jp/nisa-quiet-barbell-essay.html
-- https://getbreakai.com/jp/semiconductor-cycle-truthofmarket-guide.html
-- https://getbreakai.com/jp/smh-fear-greed.html
-- https://getbreakai.com/jp/tokushoho.html
+- https://getbreakai.com/jp/archive
+- https://getbreakai.com/jp/daily-nisa-quant-report
+- https://getbreakai.com/jp/nisa-quiet-barbell-essay
+- https://getbreakai.com/jp/semiconductor-cycle-truthofmarket-guide
+- https://getbreakai.com/jp/smh-fear-greed
+- https://getbreakai.com/jp/tokushoho
 - Japanese Pinterest Editorial RSS Feed: https://getbreakai.com/jp/pinterest-rss.xml

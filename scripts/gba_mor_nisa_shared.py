@@ -1028,7 +1028,8 @@ def build_legal_footer_html() -> str:
 
 
 def _render_legal_doc(slug: str, title_jp: str, badge_text: str, body_html: str, is_jp_dir: bool) -> str:
-    canonical = f"https://getbreakai.com/jp/{slug}" if is_jp_dir else f"https://getbreakai.com/{slug}"
+    clean_slug = slug[:-5] if slug.endswith(".html") else slug
+    canonical = f"https://getbreakai.com/jp/{clean_slug}"
     home_href = "/jp/"
     head_scripts = build_payment_and_kpi_head_html()
     checkout_modal = build_whop_checkout_modal_html()

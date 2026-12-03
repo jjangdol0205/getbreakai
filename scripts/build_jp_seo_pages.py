@@ -3412,7 +3412,7 @@ def main():
             conf_html = cf.read()
         jp_conf_html = conf_html.replace(
             "https://getbreakai.com/confirmation.html",
-            "https://getbreakai.com/jp/confirmation.html",
+            "https://getbreakai.com/jp/confirmation",
         )
         with open(os.path.join(JP_DIR, "confirmation.html"), "w", encoding="utf-8") as jcf:
             jcf.write(jp_conf_html)
@@ -3444,11 +3444,6 @@ def main():
         "https://getbreakai.com/jp/refund",
         "https://getbreakai.com/jp/tokushoho",
         "https://getbreakai.com/jp/contact",
-        "https://getbreakai.com/terms",
-        "https://getbreakai.com/privacy",
-        "https://getbreakai.com/refund",
-        "https://getbreakai.com/tokushoho",
-        "https://getbreakai.com/contact",
     ]
     jp_guides_dir = os.path.join(JP_DIR, "guides")
     if os.path.isdir(jp_guides_dir):
@@ -3494,7 +3489,12 @@ def main():
     sitemap_xml = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "\n".join(sitemap_entries) + "\n</urlset>\n"
     with open(SITEMAP_PATH, "w", encoding="utf-8") as f:
         f.write(sitemap_xml)
-    print(f"[OK] Updated {SITEMAP_PATH} with {len(urls)} URLs")
+    jp_sitemap_entries = [e for u, e in zip(urls, sitemap_entries) if u.startswith("https://getbreakai.com/jp/")]
+    jp_sitemap_xml = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "\n".join(jp_sitemap_entries) + "\n</urlset>\n"
+    jp_sitemap_path = os.path.join(JP_DIR, "sitemap.xml")
+    with open(jp_sitemap_path, "w", encoding="utf-8") as f:
+        f.write(jp_sitemap_xml)
+    print(f"[OK] Updated {SITEMAP_PATH} ({len(urls)} URLs) & {jp_sitemap_path} ({len(jp_sitemap_entries)} /jp/ URLs)")
 
     with open(INDEXNOW_KEY_FILE, "w", encoding="utf-8") as f:
         f.write(INDEXNOW_KEY)

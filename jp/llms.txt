@@ -28,20 +28,10 @@
 - https://getbreakai.com/jp/guides/us-etf-dividend-10pct-tax-nisa.html
 
 ## 3. 主要日本語リサーチ・公開データ解説ページ一覧
-- https://getbreakai.com/jp/ai-datacenter-power-stocks-2026.html
 - https://getbreakai.com/jp/archive.html
-- https://getbreakai.com/jp/asml-euv-orders-semiconductor-cycle.html
-- https://getbreakai.com/jp/ceg-nuclear-ai-power-8k-contract.html
-- https://getbreakai.com/jp/crwd-cybersecurity-pead-drift.html
 - https://getbreakai.com/jp/daily-nisa-quant-report.html
-- https://getbreakai.com/jp/form4-insider-cluster-guide.html
-- https://getbreakai.com/jp/lly-form4-insider-cluster-buy.html
 - https://getbreakai.com/jp/nisa-quiet-barbell-essay.html
-- https://getbreakai.com/jp/sec-8k-japanese-ai-guide.html
 - https://getbreakai.com/jp/semiconductor-cycle-truthofmarket-guide.html
-- https://getbreakai.com/jp/shin-nisa-us-stock-atr-risk-management.html
-- https://getbreakai.com/jp/smci-accounting-risk-warning.html
 - https://getbreakai.com/jp/smh-fear-greed.html
 - https://getbreakai.com/jp/tokushoho.html
-- https://getbreakai.com/jp/unh-defensive-healthcare-insider-buy.html
-- https://getbreakai.com/jp/vrt-ai-datacenter-cooling-catalyst.html
+- Japanese Pinterest Editorial RSS Feed: https://getbreakai.com/jp/pinterest-rss.xml

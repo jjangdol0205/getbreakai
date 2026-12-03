@@ -3,7 +3,7 @@ name: GetBreakAI Japan US-Stock Autopilot (Daily EOD + 30 SEO + Shorts/X)
 on:
   schedule:
     # Runs at 21:00 UTC (06:00 JST / KST) Tuesday-Saturday right after US Market Close
-    - cron: '0 21 * * 2-6'
+    - cron: '0 21 * * 1-5'
   workflow_dispatch:
 
 permissions:

@@ -24,6 +24,8 @@ const SLUG_MAP = {
   "bsky-card": "https://getbreakai.com/jp/?utm_source=bluesky&utm_medium=social&utm_campaign=go_bsky_card&utm_content=bsky_card",
   "bsky-reply": "https://getbreakai.com/jp/?utm_source=bluesky&utm_medium=social&utm_campaign=go_bsky_reply&utm_content=bsky_reply",
   "x": "https://getbreakai.com/jp/?utm_source=x&utm_medium=social&utm_campaign=go_x",
+  "pdf": "https://getbreakai.com/jp/?utm_source=sample_pdf&utm_medium=pdf&utm_campaign=go_pdf#gba-retirement-architect-jp",
+  "pdf-pass": "https://getbreakai.com/jp/?utm_source=sample_pdf&utm_medium=pdf&utm_campaign=go_pdf_pass#gba-retirement-architect-jp",
   "share": "https://getbreakai.com/jp/?utm_source=share_card&utm_medium=referral&utm_campaign=go_share"
 };
 const DEFAULT_PREFIX = "https://getbreakai.com/jp/?utm_source=go_link&utm_medium=referral&utm_campaign=";

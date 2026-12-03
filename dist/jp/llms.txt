@@ -12,26 +12,36 @@
 - **法務・サポート窓口**: 利用規約 https://getbreakai.com/jp/terms / プライバシーポリシー https://getbreakai.com/jp/privacy / 7日以内（未閲覧）返金ポリシー https://getbreakai.com/jp/refund / サポート support@getbreakai.com
 
 ## 2. 新NISA・老後資産防衛ガイド一覧 (/jp/guides/)
-- https://getbreakai.com/jp/guides/50s-1000man-nisa-drawdown-study
-- https://getbreakai.com/jp/guides/50s-1800man-nisa-full-limit-study
-- https://getbreakai.com/jp/guides/50s-500man-nisa-allocation-study
-- https://getbreakai.com/jp/guides/60s-1000man-retirement-cushion
-- https://getbreakai.com/jp/guides/60s-1800man-nisa-withdrawal-math
-- https://getbreakai.com/jp/guides/60s-3000man-nisa-tokutei-split
-- https://getbreakai.com/jp/guides/70s-3000man-jgb-variable10-compare
-- https://getbreakai.com/jp/guides/
-- https://getbreakai.com/jp/guides/rakuten-sbi-limit-order-basics
-- https://getbreakai.com/jp/guides/sgov-monthly-distribution-tokutei-account
-- https://getbreakai.com/jp/guides/shinnisa-1200man-growth-limit-etf
-- https://getbreakai.com/jp/guides/smh-fear-greed-index-history-jp
-- https://getbreakai.com/jp/guides/stock-drop-yen-surge-defense-study
-- https://getbreakai.com/jp/guides/us-etf-dividend-10pct-tax-nisa
+- https://getbreakai.com/jp/guides/50s-1000man-nisa-drawdown-study.html
+- https://getbreakai.com/jp/guides/50s-1800man-nisa-full-limit-study.html
+- https://getbreakai.com/jp/guides/50s-500man-nisa-allocation-study.html
+- https://getbreakai.com/jp/guides/60s-1000man-retirement-cushion.html
+- https://getbreakai.com/jp/guides/60s-1800man-nisa-withdrawal-math.html
+- https://getbreakai.com/jp/guides/60s-3000man-nisa-tokutei-split.html
+- https://getbreakai.com/jp/guides/70s-3000man-jgb-variable10-compare.html
+- https://getbreakai.com/jp/guides/index.html
+- https://getbreakai.com/jp/guides/rakuten-sbi-limit-order-basics.html
+- https://getbreakai.com/jp/guides/sgov-monthly-distribution-tokutei-account.html
+- https://getbreakai.com/jp/guides/shinnisa-1200man-growth-limit-etf.html
+- https://getbreakai.com/jp/guides/smh-fear-greed-index-history-jp.html
+- https://getbreakai.com/jp/guides/stock-drop-yen-surge-defense-study.html
+- https://getbreakai.com/jp/guides/us-etf-dividend-10pct-tax-nisa.html
 
 ## 3. 主要日本語リサーチ・公開データ解説ページ一覧
-- https://getbreakai.com/jp/archive
-- https://getbreakai.com/jp/daily-nisa-quant-report
-- https://getbreakai.com/jp/nisa-quiet-barbell-essay
-- https://getbreakai.com/jp/semiconductor-cycle-truthofmarket-guide
-- https://getbreakai.com/jp/smh-fear-greed
-- https://getbreakai.com/jp/tokushoho
-- Japanese Pinterest Editorial RSS Feed: https://getbreakai.com/jp/pinterest-rss.xml
+- https://getbreakai.com/jp/ai-datacenter-power-stocks-2026.html
+- https://getbreakai.com/jp/archive.html
+- https://getbreakai.com/jp/asml-euv-orders-semiconductor-cycle.html
+- https://getbreakai.com/jp/ceg-nuclear-ai-power-8k-contract.html
+- https://getbreakai.com/jp/crwd-cybersecurity-pead-drift.html
+- https://getbreakai.com/jp/daily-nisa-quant-report.html
+- https://getbreakai.com/jp/form4-insider-cluster-guide.html
+- https://getbreakai.com/jp/lly-form4-insider-cluster-buy.html
+- https://getbreakai.com/jp/nisa-quiet-barbell-essay.html
+- https://getbreakai.com/jp/sec-8k-japanese-ai-guide.html
+- https://getbreakai.com/jp/semiconductor-cycle-truthofmarket-guide.html
+- https://getbreakai.com/jp/shin-nisa-us-stock-atr-risk-management.html
+- https://getbreakai.com/jp/smci-accounting-risk-warning.html
+- https://getbreakai.com/jp/smh-fear-greed.html
+- https://getbreakai.com/jp/tokushoho.html
+- https://getbreakai.com/jp/unh-defensive-healthcare-insider-buy.html
+- https://getbreakai.com/jp/vrt-ai-datacenter-cooling-catalyst.html

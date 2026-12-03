@@ -20,6 +20,10 @@ const SLUG_MAP = {
   "pin-guides": "https://getbreakai.com/jp/guides/?utm_source=pinterest&utm_medium=social&utm_campaign=go_pin-guides",
   "pin-nisa": "https://getbreakai.com/jp/tools/nisa-year-end?utm_source=pinterest&utm_medium=social&utm_campaign=go_pin-nisa",
   "pin-sample": "https://getbreakai.com/jp/downloads/gba_jp_sample_2p.pdf",
+  "bsky": "https://getbreakai.com/jp/?utm_source=bluesky&utm_medium=social&utm_campaign=go_bsky",
+  "bsky-card": "https://getbreakai.com/jp/?utm_source=bluesky&utm_medium=social&utm_campaign=go_bsky_card&utm_content=bsky_card",
+  "bsky-reply": "https://getbreakai.com/jp/?utm_source=bluesky&utm_medium=social&utm_campaign=go_bsky_reply&utm_content=bsky_reply",
+  "x": "https://getbreakai.com/jp/?utm_source=x&utm_medium=social&utm_campaign=go_x",
   "share": "https://getbreakai.com/jp/?utm_source=share_card&utm_medium=referral&utm_campaign=go_share"
 };
 const DEFAULT_PREFIX = "https://getbreakai.com/jp/?utm_source=go_link&utm_medium=referral&utm_campaign=";

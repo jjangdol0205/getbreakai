@@ -3388,7 +3388,7 @@ def build_hub_html(date_str: str, all_specs: list, is_root: bool = False) -> str
       }} catch (_) {{}}
     }});
   </script>
-  <script defer src="/assets/dc-ux-addons.js?v=20261202craft"></script>
+  <script defer src="/assets/dc-ux-addons.js?v=20261203voc"></script>
   <script defer src="/assets/dc-share-card.js?v=20261202share"></script>
   <script defer src="/assets/dc-vault-ui-wrapper.js?v=20261130p1c"></script>
 </body>

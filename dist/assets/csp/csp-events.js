@@ -82,6 +82,9 @@ copyText('s1-title')
       "h_8618e4631f2d": function (event) {
 copyText('yt-handle')
       },
+      "h_8684aa2c095b": function (event) {
+downloadGbaSemiAnnualIcsJp()
+      },
       "h_8b8d7c5c18cf": function (event) {
 selectPwOptionJp('scale', 1800)
       },

@@ -25,8 +25,10 @@ if SCRIPT_DIR not in sys.path:
 
 from gba_mor_nisa_shared import (  # noqa: E402
     MOR_LABEL_EN_JP,
+    WHOP_STARTER_CTA_HREF,
     WHOP_MONTHLY_CTA_HREF,
     WHOP_ANNUAL_CTA_HREF,
+    PRICE_LABEL_STARTER_JP,
     PRICE_LABEL_MONTHLY_JP,
     PRICE_LABEL_ANNUAL_JP,
     MANDATORY_DISCLAIMER_JP,
@@ -1374,6 +1376,13 @@ def build_hub_html(date_str: str, all_specs: list, is_root: bool = False) -> str
                 "offers": [
                     {
                         "@type": "Offer",
+                        "name": PRICE_LABEL_STARTER_JP,
+                        "price": "1480",
+                        "priceCurrency": "JPY",
+                        "url": WHOP_STARTER_CTA_HREF
+                    },
+                    {
+                        "@type": "Offer",
                         "name": PRICE_LABEL_MONTHLY_JP,
                         "price": "4400",
                         "priceCurrency": "JPY",
@@ -2574,8 +2583,17 @@ def build_hub_html(date_str: str, all_specs: list, is_root: bool = False) -> str
           <div id="pwGateStatusJp" role="status" aria-live="polite" style="display:none;margin-top:10px;font-size:0.88rem;color:#065F46;font-weight:600;"></div>
         </div>
 
-        <!-- Screen 2 無料2pサンプルPDF -->
-        <div id="gbaScreen2SamplePdfBox" style="margin-top:14px;padding:12px 14px;background:#FFFFFF;border:1px solid #CBD5E1;border-radius:8px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">
+        <!-- Screen 2 無料2pサンプルPDF ＋ 年2回リバランス習慣カレンダー(.ics) -->
+        <div id="gbaScreen2RebalanceIcsBox" style="margin-top:14px;padding:12px 14px;background:#ECFDF5;border:1.5px solid #065F46;border-radius:8px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">
+          <div style="font-size:0.86rem;color:#064E3B;line-height:1.55;max-width:480px;">
+            <strong>穏やかな継続習慣（年2回だけ点検）：</strong> 毎日の株価ニュースに振り回されず、1月・7月の年2回だけ比率点検するカレンダー予定を1クリックで保存できます。
+          </div>
+          <button type="button" id="btnGbaSemiAnnualIcsJp" onclick="downloadGbaSemiAnnualIcsJp()" class="pw-btn-primary pw-btn-emerald" style="padding:8px 14px;min-height:44px;font-size:0.86rem;">
+            年2回のリバランス点検をカレンダー登録 (.ics) &rarr;
+          </button>
+        </div>
+
+        <div id="gbaScreen2SamplePdfBox" style="margin-top:12px;padding:12px 14px;background:#FFFFFF;border:1px solid #CBD5E1;border-radius:8px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">
           <div style="font-size:0.86rem;color:#0F172A;line-height:1.55;max-width:490px;">
             <strong>無料2ページ・サンプルPDFを先に確認：</strong> 2000&ndash;2025年危機別比較表と楽天・SBI証券の口座区分ダイジェスト（登録不要・無料）
           </div>
@@ -2586,26 +2604,43 @@ def build_hub_html(date_str: str, all_specs: list, is_root: bool = False) -> str
       </div>
     </section>
 
-    <!-- Screen 3: 2-Tier Whop Research Pass (#pricing — @whop/checkout Modal + Direct Tab Fallback) -->
+    <!-- Screen 3: 3-Tier Direct 1-Tap Whop Research Pass (#pricing: ¥1,480買い切り / ¥4,400月額 / ¥29,800年額) -->
     <section id="pricing" class="pw-tiers-section" data-pw-screen="3" style="display:none;">
       <span id="vip-vault" style="display:block;height:0;overflow:hidden;" aria-hidden="true"></span>
-      <div class="pw-kicker">INDEPENDENT RESEARCH PASS &middot; 新NISA・資産リサーチ研究室（教育目的）</div>
-      <h2 class="pw-serif-h2" id="pwPricingHeadlineJp">教育目的の市場データニュースレター ＋ 2000–2025年 過去統計ワークブック</h2>
+      <div class="pw-kicker">4-STEP VALUE LADDER &middot; 新NISA・資産リサーチ研究室（教育目的）</div>
+      <h2 class="pw-serif-h2" id="pwPricingHeadlineJp">まずは月額不要の ¥1,480 買い切り完全版、または毎朝の市場温度パスを選択</h2>
       <p style="margin:0;color:var(--pw-body);font-size:0.92rem;">
-        投資助言・個別推奨は一切行わない独立系リサーチ出版として、毎朝の公開市場温度データニュースレターと過去26年間の統計ワークブックをお届けします。
+        投資助言・個別推奨は一切行わない独立系リサーチ出版として、まずは1回限りの ¥1,480 ワークブックPDFから、または毎朝の公開市場温度ニュースレター付きパスまでご自身のペースでお選びいただけます。
       </p>
 
-      <div class="pw-tier-grid">
+      <div class="pw-tier-grid" style="grid-template-columns:repeat(auto-fit,minmax(230px,1fr));">
+        <div class="pw-tier-card is-annual" style="border:2px solid #0F2C22;background:#F8FDF9;">
+          <div>
+            <div class="pw-tier-kicker" style="color:#065F46;">START HERE &middot; 月額課金なし・1回買い切り</div>
+            <h3 class="pw-tier-name">12p 過去25年統計ワークブック完全版</h3>
+            <div class="pw-tier-price">¥1,480 <span style="font-size:0.86rem;font-weight:500;color:var(--pw-muted);">買い切り（税込）</span></div>
+            <div class="pw-tier-saving">自動更新ゼロ ・ 決済直後に12p完全版PDFを永久保存</div>
+            <ul class="pw-tier-list">
+              <li><strong>2000–2025年 暴落耐性ワークブック完全版 12p PDF</strong>（ITバブル・リーマン・2022年 SMH&times;XLV＋個人向け国債比較）</li>
+              <li><strong>新NISA 1,800万円枠（成長1,200万＋つみたて600万＋特定SGOV）</strong> 円建てセルフ計算シート</li>
+              <li><strong>楽天iSPEED・SBI証券 大きな文字5分指値注文ガイド</strong></li>
+            </ul>
+          </div>
+          <a href="{WHOP_STARTER_CTA_HREF}" data-gba-paid-plan="starter" data-whop-plan="starter" class="pw-btn-primary pw-btn-emerald whop-checkout-button" style="width:100%;">
+            ¥1,480 買い切りPDFを入手する &rarr;
+          </a>
+        </div>
+
         <div class="pw-tier-card">
           <div>
-            <div class="pw-tier-kicker">TIER I &middot; MONTHLY RESEARCH PASS</div>
+            <div class="pw-tier-kicker">STEP 3 &middot; MONTHLY RESEARCH PASS</div>
             <h3 class="pw-tier-name">{PRICE_LABEL_MONTHLY_JP}</h3>
             <div class="pw-tier-price">¥4,400 <span style="font-size:0.86rem;font-weight:500;color:var(--pw-muted);">/ 月（税込）</span></div>
             <div class="pw-tier-saving">1ヶ月単位でいつでも1クリック解約可能</div>
             <ul class="pw-tier-list">
+              <li><strong>¥1,480 買い切りワークブック完全版の全内容</strong>を即時アンロック</li>
               <li><strong>教育目的の市場データニュースレター（毎朝8時配信）</strong>：日米市場温度指数（0〜100）と SMH &times; XLV 過去統計比率の推移記録</li>
-              <li><strong>局面別セクター過去統計リファレンス表</strong>（2000〜2025年の過熱・中立・恐怖局面ごとの歴史的統計ウェイト）</li>
-              <li><strong>新NISA成長投資枠・個人向け国債／特定口座 制度区分データノート</strong></li>
+              <li><strong>月次あんしん成績表</strong> ＆ 新NISA成長投資枠・特定口座SGOV制度ノート</li>
             </ul>
           </div>
           <a href="{WHOP_MONTHLY_CTA_HREF}" data-gba-paid-plan="monthly" data-whop-plan="monthly" class="pw-btn-primary whop-checkout-button" style="width:100%;">
@@ -2615,14 +2650,14 @@ def build_hub_html(date_str: str, all_specs: list, is_root: bool = False) -> str
 
         <div class="pw-tier-card is-annual">
           <div>
-            <div class="pw-tier-kicker">TIER II &middot; ANNUAL RESEARCH PASS &middot; 44% OFF</div>
+            <div class="pw-tier-kicker">STEP 4 &middot; ANNUAL RESEARCH PASS &middot; 44% OFF</div>
             <h3 class="pw-tier-name">{PRICE_LABEL_ANNUAL_JP}</h3>
             <div class="pw-tier-price">¥29,800 <span style="font-size:0.86rem;font-weight:500;color:var(--pw-muted);">/ 年（税込）</span></div>
             <div class="pw-tier-saving">月額換算 約2,483円（月額比 約44%割引）</div>
             <ul class="pw-tier-list">
               <li><strong>月額リサーチパスの全内容（12ヶ月間の毎朝市場データニュースレター配信）</strong></li>
-              <li><strong>2000–2025年 過去統計ワークブック完全版（随時更新PDF）</strong>：ITバブル・リーマン危機・2022年利上げ局面の SMH &times; XLV ＋ 安全資産 統計比較集</li>
-              <li><strong>新NISA成長投資枠・個人向け国債（変動10年）・特定口座SGOV 長期管理ガイドブック</strong></li>
+              <li><strong>2000–2025年 過去統計ワークブック完全版（随時更新PDF）</strong> ＋ 四半期-35%暴落ストレステスト</li>
+              <li><strong>新NISA・個人向け国債（変動10年）・特定口座SGOV 長期管理ガイド</strong> ＋ スマホ/PC永久復元</li>
             </ul>
           </div>
           <a href="{WHOP_ANNUAL_CTA_HREF}" data-gba-paid-plan="annual" data-whop-plan="annual" class="pw-btn-primary pw-btn-emerald whop-checkout-button" style="width:100%;">
@@ -2641,7 +2676,7 @@ def build_hub_html(date_str: str, all_specs: list, is_root: bool = False) -> str
       </div>
       <p class="pw-mor-note" style="line-height:1.72;">
         <strong>デジタルコンテンツ標準返金・解約ポリシー：</strong> ①未閲覧・未ダウンロード時は決済後7日以内100%全額返金 ②デジタルPDF・コンテンツ閲覧／ダウンロード開始後の自己都合返金不可（上記無料2pサンプルを必ず事前にご確認ください） ③ファイル不具合・システム障害・重複決済時は100%返金 ④定期購読は違約金なし・いつでも1クリックで次回決済停止可能。<br>
-        公式決済基盤：{MOR_LABEL_EN_JP}（日本円 JPY 建て請求：月額 ¥4,400 / 年額 ¥29,800） ・ お問い合わせ：<a href="mailto:support@getbreakai.com" style="color:inherit;text-decoration:underline;">support@getbreakai.com</a> ・ <a href="/jp/archive" style="color:inherit;text-decoration:underline;">月次あんしんレポート・アーカイブ</a><br>
+        公式決済基盤：{MOR_LABEL_EN_JP}（日本円 JPY 建て請求：買い切り ¥1,480 / 月額 ¥4,400 / 年額 ¥29,800） ・ お問い合わせ：<a href="mailto:support@getbreakai.com" style="color:inherit;text-decoration:underline;">support@getbreakai.com</a> ・ <a href="/jp/archive" style="color:inherit;text-decoration:underline;">月次あんしんレポート・アーカイブ</a><br>
         提供区分：「{SOFTWARE_POSITIONING_JP}」
       </p>
       <div style="margin-top:18px;padding:16px 18px;background:#FFFFFF;border:1px solid #E2E8F0;border-radius:10px;font-size:0.88rem;color:#475569;">
@@ -2770,31 +2805,77 @@ def build_hub_html(date_str: str, all_specs: list, is_root: bool = False) -> str
       if (!txtEl || typeof fetch !== 'function') return;
       const applyData = function(ov) {{
         if (!ov || typeof ov !== 'object') return;
-        const dt = String(ov.date || ov.as_of_date || '').trim();
-        const rawSc = (ov.fg_score !== undefined) ? ov.fg_score : ((ov.fear_greed_score !== undefined) ? ov.fear_greed_score : ov.score);
+        const dt = String(ov.as_of_date || ov.date || '').trim();
+        const rawSc = (ov.score !== undefined) ? ov.score : ((ov.fg_score !== undefined) ? ov.fg_score : ov.fear_greed_score);
         const numSc = Number(rawSc);
         if (!dt || isNaN(numSc)) return;
         const sc = Math.round(numSc);
+        const scDisp = Number(numSc).toFixed(1);
         gbaLiveTempScoreJp = sc;
         gbaLiveTempDateJp = dt;
-        let reg = '中立圏';
-        if (sc <= 25) reg = '極度の恐怖圏';
-        else if (sc <= 44) reg = '慎重・警戒圏';
-        else if (sc <= 55) reg = '中立圏';
-        else if (sc <= 75) reg = '強気圏';
-        else reg = '過熱注意圏';
-        txtEl.textContent = '最新データ基準日：' + dt + ' ・ 市場温度指数：' + sc + ' / 100（' + reg + '）';
+        let reg = String(ov.label_ja || '').trim();
+        if (!reg) {{
+          if (sc <= 25) reg = '極度の恐怖';
+          else if (sc <= 44) reg = '慎重・警戒';
+          else if (sc <= 55) reg = '中立';
+          else if (sc <= 75) reg = '強気';
+          else reg = '過熱注意';
+        }}
+        txtEl.textContent = '最新データ基準日：' + dt + ' ・ SMH恐怖と強欲指数：' + scDisp + ' / 100（' + reg + '圏） →';
         renderGbaScreen4VaultJp();
       }};
-      fetch('/data/semi_overview.json', {{ cache: 'no-cache' }})
+      fetch('/data/smh_fg_latest.json?v=' + Math.floor(Date.now() / 300000), {{ cache: 'no-cache' }})
         .then(function(r) {{ return r.ok ? r.json() : Promise.reject(); }})
         .then(applyData)
         .catch(function() {{
-          fetch('/static_api/semi_overview.json', {{ cache: 'no-cache' }})
-            .then(function(r2) {{ return r2.ok ? r2.json() : null; }})
+          fetch('/data/semi_overview.json', {{ cache: 'no-cache' }})
+            .then(function(r2) {{ return r2.ok ? r2.json() : Promise.reject(); }})
             .then(applyData)
-            .catch(function() {{}});
+            .catch(function() {{
+              fetch('/static_api/semi_overview.json', {{ cache: 'no-cache' }})
+                .then(function(r3) {{ return r3.ok ? r3.json() : null; }})
+                .then(applyData)
+                .catch(function() {{}});
+            }});
         }});
+    }}
+
+    function downloadGbaSemiAnnualIcsJp() {{
+      try {{
+        const b = computePwBaselineJp();
+        const target = new Date(Date.now() + 180 * 86400000);
+        const y = target.getFullYear();
+        const m = String(target.getMonth() + 1).padStart(2, '0');
+        const d = String(target.getDate()).padStart(2, '0');
+        const stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\\.\\d+Z$/, 'Z');
+        const ics = [
+          'BEGIN:VCALENDAR',
+          'VERSION:2.0',
+          'PRODID:-//GetBreakAI Japan//Semi-Annual NISA Rebalance Check//JA',
+          'CALSCALE:GREGORIAN',
+          'BEGIN:VEVENT',
+          'UID:gba-rebalance-' + y + m + d + '@getbreakai.com',
+          'DTSTAMP:' + stamp,
+          'DTSTART:' + y + m + d + 'T090000',
+          'DTEND:' + y + m + d + 'T092000',
+          'RRULE:FREQ=MONTHLY;INTERVAL=6',
+          'SUMMARY:新NISA SMH×XLV 半期リバランス点検（' + b.smh + '/' + b.xlv + '/' + b.cushion + '）',
+          'DESCRIPTION:年2回の静かな比率点検（SMH ' + b.smh + '% / XLV ' + b.xlv + '% / 安全資産 ' + b.cushion + '%）。最新SMH恐怖と強欲指数はこちら: https://getbreakai.com/jp/smh-fear-greed?utm_source=ics_rebalance',
+          'URL:https://getbreakai.com/jp/smh-fear-greed?utm_source=ics_rebalance',
+          'END:VEVENT',
+          'END:VCALENDAR'
+        ].join('\\r\\n');
+        const blob = new Blob([ics], {{ type: 'text/calendar;charset=utf-8' }});
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'getbreakai-nisa-semiannual-check.ics';
+        document.body.appendChild(a);
+        a.click();
+        setTimeout(function() {{
+          try {{ document.body.removeChild(a); URL.revokeObjectURL(url); }} catch (_) {{}}
+        }}, 250);
+      }} catch (_) {{}}
     }}
 
     function loadPwSavedAnswersJp() {{
@@ -3040,10 +3121,16 @@ def build_hub_html(date_str: str, all_specs: list, is_root: bool = False) -> str
         return false;
       }}
       if (window.DreamCompanyCRM && typeof window.DreamCompanyCRM.deliverPaidMagicPack === 'function') {{
+        const planKeyJp = String(localStorage.getItem('gb_vip_plan') || '').toLowerCase();
+        const resolvedPlanLabelJp = (planKeyJp === 'annual' || planKeyJp === 'tier3')
+          ? '年間リサーチパス（¥29,800/年）'
+          : ((planKeyJp === 'starter' || planKeyJp === 'tier1' || planKeyJp === 'low')
+            ? '12p 過去25年統計ワークブック完全版（¥1,480買い切り）'
+            : '月額リサーチパス（¥4,400/月）');
         window.DreamCompanyCRM.deliverPaidMagicPack({{
           div: 'GBA',
           email: em,
-          plan_tier: (localStorage.getItem('gb_vip_plan') === 'annual') ? '年間リサーチパス（¥29,800/年）' : '月額リサーチパス（¥4,400/月）',
+          plan_tier: resolvedPlanLabelJp,
           order_ref: localStorage.getItem('gb_vip_license_key') || 'GBA-MAGIC-LINK',
           base_url: 'https://getbreakai.com/jp/',
           hash_anchor: 'gbaPaidScreen4VaultJp',
@@ -3173,7 +3260,7 @@ def build_hub_html(date_str: str, all_specs: list, is_root: bool = False) -> str
           st.style.display = 'block';
           if (res && res.ok) {{
             st.style.color = '#065F46';
-            st.textContent = 'サーバー登録完了：毎朝の朝刊リサーチノートを ' + email + ' 宛にお届けします（いつでも1クリック解除OK）。';
+            st.innerHTML = 'サーバー登録完了：毎朝の朝刊リサーチノートを ' + email.replace(/[<>&"]/g, '') + ' 宛にお届けします（いつでも1クリック解除OK）。<div style="margin-top:8px;"><a id="btnGbaSavedSamplePdf" href="/jp/downloads/gba_jp_sample_2p.pdf" target="_blank" rel="noopener" class="pw-btn-primary" style="background:#FFFFFF;color:#065F46;border:1.5px solid #065F46;padding:8px 14px;min-height:42px;font-size:0.86rem;text-decoration:none;">無料2pサンプルPDFを今すぐ開く &rarr;</a></div>';
           }} else {{
             st.style.color = '#991B1B';
             st.textContent = '一時的な通信エラーが発生しました。少し時間をおいて再度お試しください。';
@@ -3301,6 +3388,10 @@ def build_hub_html(date_str: str, all_specs: list, is_root: bool = False) -> str
             localStorage.setItem('gb_vip_unlocked', 'true');
             localStorage.setItem('gb_vip_license_key', isSixDigitOtp ? 'OTP-VERIFIED' : lic);
             localStorage.setItem('gb_vip_key', isSixDigitOtp ? 'OTP-VERIFIED' : lic);
+            if (vres.tier) {{
+              const tn = String(vres.tier).toLowerCase();
+              localStorage.setItem('gb_vip_plan', (tn === 'tier3' || tn === 'annual') ? 'annual' : ((tn === 'tier1' || tn === 'starter') ? 'starter' : 'monthly'));
+            }}
           }} catch (_) {{}}
           if (st) {{
             st.style.display = 'block';
@@ -3388,9 +3479,10 @@ def build_hub_html(date_str: str, all_specs: list, is_root: bool = False) -> str
       }} catch (_) {{}}
     }});
   </script>
-  <script defer src="/assets/dc-ux-addons.js?v=20261203voc"></script>
+  <script defer src="/assets/smh-fg-sync.js?v=20261204hq46"></script>
+  <script defer src="/assets/dc-ux-addons.js?v=20261204hq46"></script>
   <script defer src="/assets/dc-share-card.js?v=20261202share"></script>
-  <script defer src="/assets/dc-vault-ui-wrapper.js?v=20261130p1c"></script>
+  <script defer src="/assets/dc-vault-ui-wrapper.js?v=20261204hq46"></script>
 </body>
 </html>
 """

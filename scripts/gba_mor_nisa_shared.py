@@ -28,6 +28,7 @@ WHOP_ANNUAL_CONFIG_ID = "ch_92HRJLmQIuEHFKf"
 WHOP_ANNUAL_CTA_HREF = "https://whop.com/checkout/plan_ahYIXbLDE0CsQ"
 WHOP_ANNUAL_RETURN_URL = "https://getbreakai.com/jp/?payment=success&provider=whop&plan=annual"
 
+PRICE_LABEL_STARTER_JP = "12p 過去25年統計ワークブック完全版（¥1,480買い切り）"
 PRICE_LABEL_MONTHLY_JP = "月額リサーチパス（¥4,400/月）"
 PRICE_LABEL_ANNUAL_JP = "年間リサーチパス（¥29,800/年）"
 
@@ -79,9 +80,8 @@ MAIN_HUB_EXCLUDED_SLUGS = {
 
 
 def build_payment_and_kpi_head_html() -> str:
-    """Returns global head scripts for Whop PAYMENT_CONFIG, @whop/checkout loader, CRM client, paid_click, checkout modal router, ?payment=success&provider=whop unlock, signup & read_complete."""
+    """Returns global head scripts for Whop PAYMENT_CONFIG, Direct 1-Tap Whop Checkout, CRM client, paid_click, ?payment=success&provider=whop unlock, signup & read_complete."""
     return r"""  <script src="/hq_member_crm_client.js"></script>
-  <script async defer src="https://js.whop.com/static/checkout/loader.js"></script>
   <script>
     window.PAYMENT_CONFIG = {
       PROVIDER: 'whop',
@@ -116,14 +116,17 @@ def build_payment_and_kpi_head_html() -> str:
         }
       },
       WHOP_CHECKOUT_URLS: {
+        starter: 'https://whop.com/checkout/plan_j2eaOW4jizw2M',
         monthly: 'https://whop.com/checkout/plan_UtG9mA9L5pZIS',
         annual: 'https://whop.com/checkout/plan_ahYIXbLDE0CsQ'
       },
+      WHOP_GBA_STARTER_URL: 'https://whop.com/checkout/plan_j2eaOW4jizw2M',
       WHOP_GBA_MONTHLY_URL: 'https://whop.com/checkout/plan_UtG9mA9L5pZIS',
       WHOP_GBA_ANNUAL_URL: 'https://whop.com/checkout/plan_ahYIXbLDE0CsQ',
       SUPPORT_EMAIL: 'support@getbreakai.com'
     };
     window.CHECKOUT_URLS = {
+      starter: 'https://whop.com/checkout/plan_j2eaOW4jizw2M',
       monthly: 'https://whop.com/checkout/plan_UtG9mA9L5pZIS',
       annual: 'https://whop.com/checkout/plan_ahYIXbLDE0CsQ',
       enterprise: 'mailto:support@getbreakai.com'
@@ -161,7 +164,17 @@ def build_payment_and_kpi_head_html() -> str:
         window.resolveGbaWhopPlan = function(plan) {
           var cfg = window.PAYMENT_CONFIG || {};
           var plans = cfg.WHOP_PLANS || {};
-          return (String(plan || '').toLowerCase() === 'annual')
+          var norm = String(plan || '').toLowerCase();
+          if (norm === 'starter' || norm === 'tier1' || norm === 'low' || norm === 'workbook' || norm === 'plan_j2eaow4jizw2m') {
+            return plans.starter || {
+              plan_id: 'plan_j2eaOW4jizw2M',
+              purchase_url: 'https://whop.com/checkout/plan_j2eaOW4jizw2M',
+              redirect_url: 'https://getbreakai.com/jp/?payment=success&provider=whop&plan=starter',
+              price_jpy: 1480,
+              label: '12p 過去25年統計ワークブック完全版（¥1,480買い切り）'
+            };
+          }
+          return (norm === 'annual' || norm === 'tier3' || norm === 'plan_ahyixblde0csq')
             ? (plans.annual || {
                 plan_id: 'plan_ahYIXbLDE0CsQ',
                 checkout_config_id: 'ch_92HRJLmQIuEHFKf',
@@ -307,14 +320,18 @@ def build_payment_and_kpi_head_html() -> str:
         try {
           var qParams = new URLSearchParams((window.location && window.location.search) || '');
           if (qParams.get('payment') === 'success' || qParams.get('checkout_status') === 'succeeded') {
-            var retPlan = String(qParams.get('plan') || 'monthly').toLowerCase() === 'annual' ? 'annual' : 'monthly';
+            var rawRetPlan = String(qParams.get('plan') || 'monthly').toLowerCase();
+            var retPlan = rawRetPlan === 'annual' ? 'annual' : (rawRetPlan === 'starter' ? 'starter' : 'monthly');
+            try { localStorage.setItem('gb_vip_plan', retPlan); } catch (_sp) {}
             window.addEventListener('DOMContentLoaded', function() {
               if (document.getElementById('gbaWhopReturnBanner')) return;
               var banner = document.createElement('div');
               banner.id = 'gbaWhopReturnBanner';
               banner.setAttribute('role', 'status');
               banner.style.cssText = 'background:#ecfdf5;border-bottom:1.5px solid #059669;color:#065f46;padding:12px 18px;text-align:center;font-size:0.92rem;font-weight:700;line-height:1.6;';
-              var planTitle = retPlan === 'annual' ? '年間リサーチパス（¥29,800/年）' : '月額リサーチパス（¥4,400/月）';
+              var planTitle = retPlan === 'annual'
+                ? '年間リサーチパス（¥29,800/年）'
+                : (retPlan === 'starter' ? '12p 過去25年統計ワークブック完全版（¥1,480買い切り）' : '月額リサーチパス（¥4,400/月）');
               banner.textContent = 'Whop決済のお手続きありがとうございます（' + planTitle + '）。60秒以内に届く認証コードメールをご確認のうえ、会員復元ボタンよりサーバー認証を完了してください。';
               if (document.body && document.body.firstChild) {
                 document.body.insertBefore(banner, document.body.firstChild);
@@ -323,6 +340,23 @@ def build_payment_and_kpi_head_html() -> str:
           }
         } catch (_pe) {}
 
+        window.navigateToGbaWhopDirect = function(planKey) {
+          var pObj = window.resolveGbaWhopPlan(planKey);
+          var targetUrl = (pObj && pObj.purchase_url) ? pObj.purchase_url : 'https://whop.com/checkout/plan_j2eaOW4jizw2M';
+          try {
+            var normKey = (pObj && pObj.plan_id === 'plan_j2eaOW4jizw2M') ? 'starter' : ((pObj && pObj.plan_id === 'plan_ahYIXbLDE0CsQ') ? 'annual' : 'monthly');
+            localStorage.setItem('gb_vip_plan', normKey);
+            var savedEmail = (typeof window.getGbaSavedMemberEmail === 'function') ? window.getGbaSavedMemberEmail() : '';
+            if (savedEmail && savedEmail.indexOf('@') !== -1) {
+              var u = new URL(targetUrl);
+              if (!u.searchParams.has('email')) u.searchParams.set('email', savedEmail);
+              targetUrl = u.toString();
+            }
+          } catch (_nu) {}
+          window.location.href = targetUrl;
+          return true;
+        };
+
         if (!window.__GBA_PAID_CLICK_BOUND_V2__) {
           window.__GBA_PAID_CLICK_BOUND_V2__ = true;
           window.addEventListener('click', function(e) {
@@ -330,17 +364,20 @@ def build_payment_and_kpi_head_html() -> str:
               ? e.target.closest('[data-gba-paid-plan], .whop-checkout-button, a[href*="whop.com/checkout/plan_"]')
               : null;
             if (!btn) return;
-            if (btn.getAttribute('data-whop-direct-tab') === '1') {
-              fetch('https://abacus.jasoncameron.dev/hit/' + ns + '/paid_click_' + kst, { mode: 'cors', keepalive: true }).catch(function(){});
-              fetch('https://abacus.jasoncameron.dev/hit/' + ns + '/paid_click_total', { mode: 'cors', keepalive: true }).catch(function(){});
-              return;
-            }
             var href = String(btn.getAttribute('href') || '');
             var planAttr = String(btn.getAttribute('data-gba-paid-plan') || btn.getAttribute('data-whop-plan') || '').toLowerCase();
-            var selectedPlan = (planAttr === 'annual' || href.indexOf('plan_ahYIXbLDE0CsQ') !== -1 || href.indexOf('annual') !== -1)
-              ? 'annual'
-              : 'monthly';
+            var selectedPlan = (planAttr === 'starter' || href.indexOf('plan_j2eaOW4jizw2M') !== -1 || href.indexOf('starter') !== -1)
+              ? 'starter'
+              : ((planAttr === 'annual' || href.indexOf('plan_ahYIXbLDE0CsQ') !== -1 || href.indexOf('annual') !== -1)
+                ? 'annual'
+                : 'monthly');
 
+            try {
+              localStorage.setItem('gb_vip_plan', selectedPlan);
+              if (window.DreamCompanyCRM && typeof window.DreamCompanyCRM.trackFunnelEvent === 'function') {
+                window.DreamCompanyCRM.trackFunnelEvent('GBA', 'checkout_click', { event_meta: selectedPlan });
+              }
+            } catch (_tf) {}
             fetch('https://abacus.jasoncameron.dev/hit/' + ns + '/paid_click_' + kst, { mode: 'cors', keepalive: true }).catch(function(){});
             fetch('https://abacus.jasoncameron.dev/hit/' + ns + '/paid_click_total', { mode: 'cors', keepalive: true }).catch(function(){});
             fetch('https://abacus.jasoncameron.dev/hit/' + ns + '/paid_click', { mode: 'cors', keepalive: true }).catch(function(){});
@@ -348,12 +385,7 @@ def build_payment_and_kpi_head_html() -> str:
             if (!e.ctrlKey && !e.shiftKey && !e.metaKey) {
               e.preventDefault();
               e.stopImmediatePropagation();
-              if (typeof window.openGbaWhopCheckoutModal === 'function') {
-                window.openGbaWhopCheckoutModal(selectedPlan);
-              } else {
-                var pObj = window.resolveGbaWhopPlan(selectedPlan);
-                window.location.href = pObj.purchase_url;
-              }
+              window.navigateToGbaWhopDirect(selectedPlan);
               return false;
             }
           }, true);
@@ -597,141 +629,25 @@ def build_whop_checkout_modal_html() -> str:
     }}
   </style>
 
-  <div class="gba-whop-modal-backdrop" id="gbaWhopCheckoutModal" role="dialog" aria-modal="true" aria-labelledby="gbaWhopModalTitle" aria-hidden="true">
-    <div class="gba-whop-modal-dialog">
-      <div class="gba-whop-top">
-        <span class="gba-whop-badge">WHOP SECURE CHECKOUT &middot; 公式リサーチ購読</span>
-        <button type="button" class="gba-whop-close" onclick="window.closeGbaWhopCheckoutModal()">閉じる</button>
-      </div>
-      <h2 class="gba-whop-title" id="gbaWhopModalTitle">{WHOP_MODAL_TITLE_JP}</h2>
-      <p class="gba-whop-desc">
-        提供区分：<strong>「{SOFTWARE_POSITIONING_JP}」</strong>（JCB・Visa・Mastercard・Apple Pay・Google Pay対応 ／ 未閲覧7日全額返金・1クリック解約・いつでも1クリック解約可能）
-      </p>
-
-      <div class="gba-whop-plans" role="group" aria-label="リサーチパス選択">
-        <button type="button" class="gba-whop-pbtn is-active" data-gba-whop-tab="monthly" onclick="window.selectGbaWhopPlan('monthly')">
-          {PRICE_LABEL_MONTHLY_JP}<br><small style="font-weight:600; color:#475569;">毎朝 SMH &times; XLV 市場温度ニュースレター ＋ 過去統計比較ノート</small>
-        </button>
-        <button type="button" class="gba-whop-pbtn" data-gba-whop-tab="annual" onclick="window.selectGbaWhopPlan('annual')">
-          {PRICE_LABEL_ANNUAL_JP}<br><small style="font-weight:600; color:#065f46;">月額比 約44%割引 ・ 2000–2025年 過去統計ワークブック完全版同梱</small>
-        </button>
-      </div>
-
-      <div class="gba-whop-direct-bar">
-        <span style="font-size:0.82rem; color:#475569;">アプリ内ブラウザや広告ブロッカー環境でも1タップで決済を完了できます：</span>
-        <a id="gbaWhopDirectTabBtn" data-whop-direct-tab="1" href="{WHOP_MONTHLY_CTA_HREF}" target="_blank" rel="noopener noreferrer" class="gba-whop-direct-link">
-          別タブで安全なWhop決済画面を開く（Open Secure Whop Checkout in New Tab） &rarr;
-        </a>
-      </div>
-
-      <div class="gba-whop-embed-wrap" id="gbaWhopEmbedMount">
-        <div style="padding:28px 16px; text-align:center; font-size:0.9rem; color:#475569;">
-          安全な Whop 決済フォームを読み込んでいます... 表示されない場合は上の「別タブで安全なWhop決済画面を開く」を押してください。
-        </div>
-      </div>
-
-      <div style="margin-top:12px; font-size:0.8rem; color:#475569; line-height:1.58;">
-        決済・領収書発行：{MOR_LABEL_EN_JP} ｜ お問い合わせ・未閲覧7日全額返金・1クリック解約窓口: <a href="mailto:support@getbreakai.com" style="color:#1d4ed8; font-weight:700;">support@getbreakai.com</a>
-      </div>
-    </div>
-  </div>
-
   <script>
     (function() {{
-      var activeWhopPlan = 'monthly';
-
-      function ensureWhopLoaderScript() {{
-        if (document.querySelector('script[src*="js.whop.com/static/checkout/loader.js"]')) return;
-        var s = document.createElement('script');
-        s.src = 'https://js.whop.com/static/checkout/loader.js';
-        s.async = true;
-        s.defer = true;
-        document.head.appendChild(s);
-      }}
-
-      function mountGbaWhopEmbed(planKey) {{
-        var mount = document.getElementById('gbaWhopEmbedMount');
-        var directBtn = document.getElementById('gbaWhopDirectTabBtn');
-        var planObj = (typeof window.resolveGbaWhopPlan === 'function')
-          ? window.resolveGbaWhopPlan(planKey)
-          : {{
-              plan_id: planKey === 'annual' ? '{WHOP_ANNUAL_PLAN_ID}' : '{WHOP_MONTHLY_PLAN_ID}',
-              purchase_url: planKey === 'annual' ? '{WHOP_ANNUAL_CTA_HREF}' : '{WHOP_MONTHLY_CTA_HREF}',
-              redirect_url: planKey === 'annual' ? '{WHOP_ANNUAL_RETURN_URL}' : '{WHOP_MONTHLY_RETURN_URL}'
-            }};
-        if (directBtn && planObj.purchase_url) {{
-          directBtn.setAttribute('href', planObj.purchase_url);
-        }}
-        if (!mount) return;
-        ensureWhopLoaderScript();
-        mount.innerHTML = '';
-        var embedDiv = document.createElement('div');
-        embedDiv.className = 'whop-checkout-embed';
-        embedDiv.setAttribute('data-whop-checkout-plan-id', planObj.plan_id);
-        embedDiv.setAttribute('data-whop-checkout-return-url', planObj.redirect_url);
-        embedDiv.setAttribute('data-whop-checkout-redirect-url', planObj.redirect_url);
-        embedDiv.setAttribute('data-whop-checkout-theme', 'light');
-        embedDiv.setAttribute('data-whop-checkout-locale', 'ja');
-        var savedEmail = (typeof window.getGbaSavedMemberEmail === 'function') ? window.getGbaSavedMemberEmail() : '';
-        if (savedEmail && savedEmail.indexOf('@') !== -1) {{
-          embedDiv.setAttribute('data-whop-checkout-prefill-email', savedEmail);
-        }}
-        mount.appendChild(embedDiv);
-      }}
-
-      window.selectGbaWhopPlan = function(plan) {{
-        activeWhopPlan = (String(plan || '').toLowerCase() === 'annual') ? 'annual' : 'monthly';
-        document.querySelectorAll('[data-gba-whop-tab]').forEach(function(btn) {{
-          var isAct = btn.getAttribute('data-gba-whop-tab') === activeWhopPlan;
-          btn.classList.toggle('is-active', isAct);
-          btn.setAttribute('aria-pressed', isAct ? 'true' : 'false');
-        }});
-        var modal = document.getElementById('gbaWhopCheckoutModal');
-        if (modal && modal.classList.contains('is-open')) {{
-          mountGbaWhopEmbed(activeWhopPlan);
-        }}
-      }};
-
+      // Direct 1-Tap Whop Checkout Redirect (Broken iframe modal removed — matches TOM production standard)
       window.openGbaWhopCheckoutModal = function(plan) {{
-        activeWhopPlan = (String(plan || '').toLowerCase() === 'annual') ? 'annual' : 'monthly';
-        var modal = document.getElementById('gbaWhopCheckoutModal');
-        if (!modal) {{
-          var fallbackPlan = window.resolveGbaWhopPlan ? window.resolveGbaWhopPlan(activeWhopPlan) : null;
-          if (fallbackPlan && fallbackPlan.purchase_url) window.location.href = fallbackPlan.purchase_url;
-          return;
+        if (typeof window.navigateToGbaWhopDirect === 'function') {{
+          return window.navigateToGbaWhopDirect(plan);
         }}
-        modal.classList.add('is-open');
-        modal.setAttribute('aria-hidden', 'false');
-        document.querySelectorAll('[data-gba-whop-tab]').forEach(function(btn) {{
-          var isAct = btn.getAttribute('data-gba-whop-tab') === activeWhopPlan;
-          btn.classList.toggle('is-active', isAct);
-          btn.setAttribute('aria-pressed', isAct ? 'true' : 'false');
-        }});
-        mountGbaWhopEmbed(activeWhopPlan);
+        var fallbackPlan = (typeof window.resolveGbaWhopPlan === 'function')
+          ? window.resolveGbaWhopPlan(plan)
+          : {{ purchase_url: '{WHOP_STARTER_CTA_HREF}' }};
+        window.location.href = (fallbackPlan && fallbackPlan.purchase_url) || '{WHOP_STARTER_CTA_HREF}';
+        return true;
       }};
-
-      window.closeGbaWhopCheckoutModal = function() {{
-        var modal = document.getElementById('gbaWhopCheckoutModal');
-        if (!modal) return;
-        modal.classList.remove('is-open');
-        modal.setAttribute('aria-hidden', 'true');
+      window.selectGbaWhopPlan = function(plan) {{
+        return window.openGbaWhopCheckoutModal(plan);
       }};
-
-      // Backward-compatible aliases
+      window.closeGbaWhopCheckoutModal = function() {{}};
       window.openGbaVipWaitlistModal = window.openGbaWhopCheckoutModal;
       window.closeGbaVipWaitlistModal = window.closeGbaWhopCheckoutModal;
-
-      document.addEventListener('click', function(ev) {{
-        var modal = document.getElementById('gbaWhopCheckoutModal');
-        if (modal && modal.classList.contains('is-open') && ev.target === modal) {{
-          window.closeGbaWhopCheckoutModal();
-        }}
-      }});
-      document.addEventListener('keydown', function(ev) {{
-        if (ev.key === 'Escape') {{
-          window.closeGbaWhopCheckoutModal();
-        }}
-      }});
     }})();
   </script>"""
 
@@ -1198,25 +1114,28 @@ def build_all_legal_pages(root_dir: str, jp_dir: str) -> None:
       </p>"""
 
     refund_body = f"""      <p>
-        <strong>GetBreakAI Japan Research</strong>（公式決済基盤：<strong>{MOR_LABEL_EN_JP}</strong>）では、読者の皆さまに安心してご利用いただけるよう、<strong>いつでも可能な1クリック解約</strong>と<strong>初回ご購入後14日間の全額返金保証（未閲覧7日全額返金・1クリック解約）</strong>を設けています。
+        <strong>GetBreakAI Japan Research</strong>（公式決済基盤：<strong>{MOR_LABEL_EN_JP}</strong>）では、デジタル出版コンテンツの標準規約として<strong>未閲覧・未ダウンロード時の7日間全額返金</strong>と<strong>定期購読のいつでも1クリック解約</strong>を明示しています。
       </p>
       <div class="disclaimer-box">
-        <strong>返金・解約ポリシー（未閲覧7日間全額返金・いつでも1クリック解約）＆ いつでも1クリック自動更新停止（違約金0円）</strong><br>
-        ご購入から14日以内に <a href="mailto:support@getbreakai.com">support@getbreakai.com</a> までご連絡いただければ、理由を問わず迅速に100%全額返金いたします。
+        <strong>デジタルコンテンツ標準返金・解約ポリシー（未閲覧7日以内全額返金 ／ 1クリック自動更新停止・違約金0円）</strong><br>
+        ① 未閲覧・未ダウンロード時は決済後<strong>7日以内</strong>に <a href="mailto:support@getbreakai.com">support@getbreakai.com</a> へご連絡いただければ100%全額返金いたします。<br>
+        ② デジタルPDF・会員コンテンツの閲覧またはダウンロード開始後の自己都合による返金はお受けできません（ご購入前に無料の2ページ・サンプルPDFを必ずご確認ください）。<br>
+        ③ ファイル不具合・システム障害・重複決済時は期限を問わず100%返金いたします。
       </div>
       <h2>1. サブスクリプションの1クリック解約手順</h2>
       <p>
-        <strong>{PRICE_LABEL_MONTHLY_JP}</strong> および <strong>{PRICE_LABEL_ANNUAL_JP}</strong> は、ご購入時の Whop 領収書メール内のメンバーシップ管理リンク（<a href="https://whop.com/orders/" target="_blank" rel="noopener noreferrer">Whop 注文・購読管理ページ</a>）、または <a href="mailto:support@getbreakai.com">support@getbreakai.com</a> へのメール連絡により24時間いつでも次回更新を停止できます。
+        <strong>{PRICE_LABEL_MONTHLY_JP}</strong> および <strong>{PRICE_LABEL_ANNUAL_JP}</strong> は、ご購入時の Whop 領収書メール内のメンバーシップ管理リンク（<a href="https://whop.com/orders/" target="_blank" rel="noopener noreferrer">Whop 注文・購読管理ページ</a>）、または <a href="mailto:support@getbreakai.com">support@getbreakai.com</a> へのメール連絡により24時間いつでも違約金0円で次回更新を停止できます（買い切り版 {PRICE_LABEL_STARTER_JP} は自動更新なし）。
       </p>
-      <h2>2. 未閲覧7日全額返金・1クリック解約の申請方法と返金時期</h2>
+      <h2>2. 未閲覧7日全額返金の申請方法と返金時期</h2>
       <ul>
-        <li><strong>初回未閲覧7日全額返金・1クリック解約：</strong>ご購入後14日以内に決済時のメールアドレスまたは領収書番号を添えて <a href="mailto:support@getbreakai.com">support@getbreakai.com</a> 宛にご連絡ください。</li>
-        <li><strong>重複課金・技術的不具合：</strong>万が一の重複決済やアクセス不具合時は即時100%返金または再発行いたします。</li>
+        <li><strong>未閲覧・未ダウンロード時の7日間全額返金：</strong>決済後7日以内に、決済時のメールアドレスまたは領収書番号を添えて <a href="mailto:support@getbreakai.com">support@getbreakai.com</a> 宛にご連絡ください。</li>
+        <li><strong>閲覧・ダウンロード開始後の取り扱い：</strong>デジタルコンテンツの性質上、PDFダウンロードまたは認証会員コンテンツ閲覧開始後の自己都合返金は対象外となります。</li>
+        <li><strong>重複課金・技術的不具合：</strong>万が一の重複決済やファイル閲覧不具合時は即時100%返金または再発行いたします。</li>
         <li><strong>処理日数：</strong>ご連絡から原則1営業日（24時間）以内に <strong>{MOR_LABEL_EN_JP}</strong> 経由でお支払い元のカード・Apple Pay・Google Pay等へ返金手続きを実行いたします（明細反映はカード会社により通常3〜5営業日）。</li>
       </ul>
-      <h2>English Summary — 14-Day Money-Back Guarantee &amp; 1-Click Cancellation</h2>
+      <h2>English Summary — Standard 7-Day Unopened Digital Refund &amp; 1-Click Cancellation</h2>
       <p>
-        All billing and refunds are processed via <strong>{MOR_LABEL_EN_JP}</strong>. Cancel anytime in 1 click via your Whop receipt link or email with zero penalties. Within 14 calendar days of your initial purchase, email <a href="mailto:support@getbreakai.com">support@getbreakai.com</a> for a 100% full refund processed within 1 business day.
+        All billing and refunds are processed via <strong>{MOR_LABEL_EN_JP}</strong>. (1) Full 100% refund within 7 calendar days of purchase if digital PDFs/content remain unopened and undownloaded; (2) Non-refundable for change of mind once PDF download or digital access begins (a free 2-page sample PDF is provided before purchase); (3) 100% refund for any file defect or duplicate charge; (4) Cancel recurring passes anytime in 1 click with zero penalties. Email <a href="mailto:support@getbreakai.com">support@getbreakai.com</a> for assistance within 1 business day.
       </p>"""
 
     tokushoho_table_body = f"""      <p>
@@ -1251,6 +1170,7 @@ def build_all_legal_pages(root_dir: str, jp_dir: str) -> None:
           <tr>
             <th>販売価格（税込）</th>
             <td>
+              ・{PRICE_LABEL_STARTER_JP}（決済URL：<a href="{WHOP_STARTER_CTA_HREF}" target="_blank" rel="noopener noreferrer">{WHOP_STARTER_CTA_HREF}</a>）<br>
               ・{PRICE_LABEL_MONTHLY_JP}（決済URL：<a href="{WHOP_MONTHLY_CTA_HREF}" target="_blank" rel="noopener noreferrer">{WHOP_MONTHLY_CTA_HREF}</a>）<br>
               ・{PRICE_LABEL_ANNUAL_JP}（決済URL：<a href="{WHOP_ANNUAL_CTA_HREF}" target="_blank" rel="noopener noreferrer">{WHOP_ANNUAL_CTA_HREF}</a>）<br>
               ※商品価格以外にお客様にご負担いただく追加手数料はありません（インターネット接続料金・通信料はお客様のご負担となります）。

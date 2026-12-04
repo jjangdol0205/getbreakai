@@ -293,7 +293,7 @@ def main() -> int:
         gentle_bridge_lines=[
             f"**今朝の資産防衛レター全文＆日課スタンプを押す**: {canonical_url}",
             f"**無料の3秒適正株数シミュレーター＆毎朝8時の無料3色シグナル配信（メール1つで開始）**: https://getbreakai.com/jp/ （まずは無料ツールだけで十分お役立ていただけます）",
-            "**さらに詳しく見たい方へ（任意・Pro VIP）**: 全72銘柄のリアルタイム価格とTradingView自動描画をご希望の方には、月額 $29/月・年間パス $199/年プランもご用意しております。",
+            "**さらに詳しく見たい方へ（任意・Whop円建て3プラン）**: 買い切りワークブック ¥1,480 / Monthly Pro ¥4,400/月 / Annual Pro VIP ¥29,800/年 をご用意しております（未閲覧7日全額返金）。",
         ],
         footer_disclaimer="※本レターはGetBreakAI 朝の資産防衛クラブによる統計・教育目的の情報提供であり、個別銘柄の売買推奨や投資助言ではありません。",
     )
@@ -313,8 +313,8 @@ def main() -> int:
         + "\n---\n"
         + "## 🔒 GetBreakAI Pro VIP メンバーシップのご案内\n"
         + "- **毎朝の無料3色シグナル登録**: `https://getbreakai.com/jp/` からメールアドレス1つで無料スタート\n"
-        + "- **全72銘柄アンロック＆TradingView自動描画インジケーター（Pro VIP）**: 月額 $29/月（年間パス $199/年・43%割引）1つで `https://getbreakai.com/jp/` と姉妹端末 `https://truthofmarket.com/` の両方を即時解放。\n"
-        + "- **法人・メディア提携窓口**: `beable9489@gmail.com`\n"
+        + "- **新NISA SMH×XLV 3プラン（Whop円建て）**: 買い切りワークブック ¥1,480 / Monthly Pro ¥4,400/月 / Annual Pro VIP ¥29,800/年（未閲覧・未ダウンロード時は決済後7日以内全額返金）。\n"
+        + "- **法人・メディア提携窓口**: `support@getbreakai.com`\n"
     )
 
     yahoo_bbs_txt = (

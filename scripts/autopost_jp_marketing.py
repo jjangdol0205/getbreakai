@@ -17,6 +17,7 @@ GetBreakAI (getbreakai.com) — Japanese Marketing Autopilot & RSS/Telegram Deli
 import os
 import sys
 import json
+import shutil
 import datetime
 import urllib.request
 import urllib.parse
@@ -120,8 +121,9 @@ def build_rss_feeds(date_str, outbox_dir, snap):
     ])
     article_items_xml = []
     for fn in seo_files[:20]:
-        url = f"https://getbreakai.com/jp/{fn[:-5] if str(fn).endswith(\'.html\') else fn[:-5] if str(fn[:-5] if str(fn).endswith(\'.html\') else fn).endswith(\'.html\') else fn[:-5] if str(fn).endswith(\'.html\') else fn[:-5] if str(fn[:-5] if str(fn).endswith(\'.html\') else fn[:-5] if str(fn[:-5] if str(fn).endswith(\'.html\') else fn).endswith(\'.html\') else fn[:-5] if str(fn).endswith(\'.html\') else fn).endswith(\'.html\') else fn[:-5] if str(fn).endswith(\'.html\') else fn[:-5] if str(fn[:-5] if str(fn).endswith(\'.html\') else fn).endswith(\'.html\') else fn[:-5] if str(fn).endswith(\'.html\') else fn[:-5] if str(fn[:-5] if str(fn).endswith(\'.html\') else fn[:-5] if str(fn[:-5] if str(fn).endswith(\'.html\') else fn).endswith(\'.html\') else fn[:-5] if str(fn).endswith(\'.html\') else fn[:-5] if str(fn[:-5] if str(fn).endswith(\'.html\') else fn[:-5] if str(fn[:-5] if str(fn).endswith(\'.html\') else fn).endswith(\'.html\') else fn[:-5] if str(fn).endswith(\'.html\') else fn).endswith(\'.html\') else fn[:-5] if str(fn).endswith(\'.html\') else fn[:-5] if str(fn[:-5] if str(fn).endswith(\'.html\') else fn).endswith(\'.html\') else fn[:-5] if str(fn).endswith(\'.html\') else fn).endswith(\'.html\') else fn[:-5] if str(fn).endswith(\'.html\') else fn[:-5] if str(fn[:-5] if str(fn).endswith(\'.html\') else fn).endswith(\'.html\') else fn[:-5] if str(fn).endswith(\'.html\') else fn[:-5] if str(fn[:-5] if str(fn).endswith(\'.html\') else fn[:-5] if str(fn[:-5] if str(fn).endswith(\'.html\') else fn).endswith(\'.html\') else fn[:-5] if str(fn).endswith(\'.html\') else fn).endswith(\'.html\') else fn[:-5] if str(fn).endswith(\'.html\') else fn[:-5] if str(fn[:-5] if str(fn).endswith(\'.html\') else fn).endswith(\'.html\') else fn[:-5] if str(fn).endswith(\'.html\') else fn}"
-        slug_title = fn.replace(".html", "").replace("-", " ").upper()
+        clean_slug = fn[:-5] if fn.endswith(".html") else fn
+        url = f"https://getbreakai.com/jp/{clean_slug}"
+        slug_title = clean_slug.replace("-", " ").upper()
         article_items_xml.append(f"""    <item>
       <title>【新NISA・老後資産配分データ】{escape(slug_title)} — SMH × XLV ＋ 個人向け国債 公開データ研究 ({date_str}更新)</title>
       <link>{escape(url)}</link>
@@ -374,8 +376,9 @@ def send_telegram_video_and_kit(outbox_dir, kits):
             f"📸 【インスタリール・概要欄】:\n{k['ig_caption']}\n\n"
             f"💬 【固定コメント】:\n{k['pinned_comment']}"
         )
+        curl_bin = shutil.which("curl") or ("curl.exe" if os.name == "nt" else "curl")
         cmd = [
-            "curl.exe", "-s", "-X", "POST",
+            curl_bin, "-s", "-X", "POST",
             f"https://api.telegram.org/bot{bot_token}/sendVideo",
             "-F", f"chat_id={chat_id}",
             "-F", f"video=@{mp4_path}",

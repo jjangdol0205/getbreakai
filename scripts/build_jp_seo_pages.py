@@ -2336,8 +2336,8 @@ def build_hub_html(date_str: str, all_specs: list, is_root: bool = False) -> str
 
     <!-- Screen 0: Above-the-Fold Instant Start CTA + Live Market Temperature + Founding Note & 2000-2025 Statistical Case Study Table -->
     <section id="pwScreen0Jp" data-pw-screen="0">
-      <div class="pw-kicker">新NISA・資産リサーチ研究室（教育目的） &middot; セクター過去統計エクスプローラー（2000–2025年統計比較）</div>
-      <h1 class="pw-serif-h1">騒がしい銘柄探しを手放し、二つの柱で老後資産を守り抜くために。</h1>
+      <div class="pw-kicker">2000–2025年 米国現物ETF 過去統計比較（教育目的）</div>
+      <h1 class="pw-serif-h1">暴落時に狼狽売りしない新NISAと国債の比率を、25年データで30秒確認。</h1>
 
       <a href="/jp/smh-fear-greed" class="pw-live-temp-pill" id="gbaLiveTempBadgeJp" role="status" aria-live="polite" style="text-decoration:none;cursor:pointer;">
         <span class="pw-live-dot" aria-hidden="true"></span>
@@ -2346,7 +2346,7 @@ def build_hub_html(date_str: str, all_specs: list, is_root: bool = False) -> str
 
       <div class="pw-primary-cta-wrap pw-above-fold-cta">
         <button type="button" class="pw-btn-primary pw-btn-emerald" id="btnStartPwStepUpJp" onclick="startPwStepUpJp()">
-          新NISA 米国配当10%課税・暴落耐性を30秒無料確認 &rarr;
+          暴落時の下落幅と国債比率を30秒無料で受け取る &rarr;
         </button>
         <span class="pw-cta-caption">日本語・証券口座ログイン不要 ・ 2000–2025年統計比較をメール壁なしで即時開示</span>
       </div>
@@ -2425,7 +2425,7 @@ def build_hub_html(date_str: str, all_specs: list, is_root: bool = False) -> str
 
       <div class="pw-primary-cta-wrap">
         <button type="button" class="pw-btn-primary pw-btn-emerald" id="btnPwStartStepUpJp" onclick="startPwStepUpJp()">
-          新NISA 米国配当10%課税・暴落耐性を30秒無料確認 &rarr;
+          暴落時の下落幅と国債比率を30秒無料で受け取る &rarr;
         </button>
         <span class="pw-cta-caption">全4問（1問ずつ進行） ・ 登録不要で即時表示 ・ 証券口座ログイン不要</span>
       </div>
@@ -2577,7 +2577,7 @@ def build_hub_html(date_str: str, all_specs: list, is_root: bool = False) -> str
             <input type="text" id="gba-jp-club-hp" name="website_hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none;">
             <input type="email" id="gba-jp-club-email" class="pw-email-input" required autocomplete="email" placeholder="メールアドレスを入力（例: yamada@example.jp）" aria-label="メールアドレス">
             <button type="submit" id="gba-jp-club-submit" class="pw-btn-primary pw-btn-emerald">
-              診断結果＋安全注文マニュアルPDFを無料で受け取る &rarr;
+              2p過去統計要約＋楽天・SBI ¥0注文PDFを無料で受け取る &rarr;
             </button>
           </form>
           <div id="pwGateStatusJp" role="status" aria-live="polite" style="display:none;margin-top:10px;font-size:0.88rem;color:#065F46;font-weight:600;"></div>
@@ -2592,15 +2592,6 @@ def build_hub_html(date_str: str, all_specs: list, is_root: bool = False) -> str
             年2回のリバランス点検をカレンダー登録 (.ics) &rarr;
           </button>
         </div>
-
-        <div id="gbaScreen2SamplePdfBox" style="margin-top:12px;padding:12px 14px;background:#FFFFFF;border:1px solid #CBD5E1;border-radius:8px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">
-          <div style="font-size:0.86rem;color:#0F172A;line-height:1.55;max-width:490px;">
-            <strong>無料2ページ・サンプルPDFを先に確認：</strong> 2000&ndash;2025年危機別比較表と楽天・SBI証券の口座区分ダイジェスト（登録不要・無料）
-          </div>
-          <a href="/jp/downloads/gba_jp_sample_2p.pdf" target="_blank" rel="noopener" id="btnGbaScreen2SamplePdf" class="pw-btn-primary" style="background:#FFFFFF;color:#065F46;border:1.5px solid #065F46;padding:8px 14px;min-height:44px;font-size:0.86rem;text-decoration:none;">
-            無料2pサンプルPDFを見る &rarr;
-          </a>
-        </div>
       </div>
     </section>
 
@@ -2612,6 +2603,15 @@ def build_hub_html(date_str: str, all_specs: list, is_root: bool = False) -> str
       <p style="margin:0;color:var(--pw-body);font-size:0.92rem;">
         投資助言・個別推奨を一切行わない独立系リサーチ出版として、まずは月額不要の ¥1,480 買い切り12pワークブックPDF、または毎朝8時の市場温度パス（1日約147円）からご自身のペースでお選びいただけます。
       </p>
+
+      <div id="gbaScreen3SamplePdfBox" style="margin-top:16px;padding:14px 16px;background:#F8FAFC;border:1.5px solid #065F46;border-radius:10px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">
+        <div style="font-size:0.9rem;color:#334155;max-width:600px;line-height:1.65;">
+          <strong style="color:#0F172A;">ご購入前の事前確認：</strong> 2000&ndash;2025年危機別比較表と楽天iSPEED・SBI証券の買い付け手順ダイジェストを収めた無料2ページ・サンプルPDFを先にご確認いただけます。
+        </div>
+        <a href="/jp/downloads/gba_jp_sample_2p.pdf" target="_blank" rel="noopener" class="pw-btn-primary" style="background:#FFFFFF;color:#065F46;border:1.5px solid #065F46;padding:10px 18px;font-size:0.92rem;text-decoration:none;">
+          無料2pサンプルPDFを見る &rarr;
+        </a>
+      </div>
 
       <div class="pw-tier-grid" style="grid-template-columns:repeat(auto-fit,minmax(230px,1fr));">
         <div class="pw-tier-card is-annual" style="border:2px solid #0F2C22;background:#F8FDF9;">
@@ -2627,7 +2627,7 @@ def build_hub_html(date_str: str, all_specs: list, is_root: bool = False) -> str
             </ul>
           </div>
           <a href="{WHOP_STARTER_CTA_HREF}" data-gba-paid-plan="starter" data-whop-plan="starter" class="pw-btn-primary pw-btn-emerald whop-checkout-button" style="width:100%;">
-            ¥1,480 買い切りPDFを入手する &rarr;
+            12p暴落耐性ワークブック＋円建て計算PDFを受け取る（¥1,480） &rarr;
           </a>
         </div>
 
@@ -2644,7 +2644,7 @@ def build_hub_html(date_str: str, all_specs: list, is_root: bool = False) -> str
             </ul>
           </div>
           <a href="{WHOP_MONTHLY_CTA_HREF}" data-gba-paid-plan="monthly" data-whop-plan="monthly" class="pw-btn-primary whop-checkout-button" style="width:100%;">
-            {PRICE_LABEL_MONTHLY_JP} を購読する &rarr;
+            毎朝8時の市場温度＋12p統計PDFを受け取る（¥4,400/月） &rarr;
           </a>
         </div>
 
@@ -2661,19 +2661,11 @@ def build_hub_html(date_str: str, all_specs: list, is_root: bool = False) -> str
             </ul>
           </div>
           <a href="{WHOP_ANNUAL_CTA_HREF}" data-gba-paid-plan="annual" data-whop-plan="annual" class="pw-btn-primary pw-btn-emerald whop-checkout-button" style="width:100%;">
-            {PRICE_LABEL_ANNUAL_JP} を購読する &rarr;
+            12ヶ月朝刊＋年4回-35%耐性テストPDFを受け取る（¥29,800/年） &rarr;
           </a>
         </div>
       </div>
 
-      <div style="margin-top:18px;padding:16px 18px;background:#F8FAFC;border:1px solid #CBD5E1;border-radius:10px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">
-        <div style="font-size:0.9rem;color:#334155;max-width:600px;line-height:1.65;">
-          <strong style="color:#0F172A;">ご購入前の事前確認：</strong> 2000&ndash;2025年危機別比較表と楽天iSPEED・SBI証券の買い付け手順ダイジェストを収めた無料2ページ・サンプルPDFを先にご確認いただけます。
-        </div>
-        <a href="/jp/downloads/gba_jp_sample_2p.pdf" target="_blank" rel="noopener" class="pw-btn-primary" style="background:#FFFFFF;color:#0F2C22;border:1.5px solid #0F2C22;padding:10px 18px;font-size:0.92rem;text-decoration:none;">
-          無料2pサンプルPDFを見る &rarr;
-        </a>
-      </div>
       <p class="pw-mor-note" style="line-height:1.72;">
         <strong>デジタルコンテンツ標準返金・解約ポリシー：</strong> ①未閲覧・未ダウンロード時は決済後7日以内100%全額返金 ②デジタルPDF・コンテンツ閲覧／ダウンロード開始後の自己都合返金不可（上記無料2pサンプルを必ず事前にご確認ください） ③ファイル不具合・システム障害・重複決済時は100%返金 ④定期購読は違約金なし・いつでも1クリックで次回決済停止可能。<br>
         公式決済基盤：{MOR_LABEL_EN_JP}（日本円 JPY 建て請求：買い切り ¥1,480 / 月額 ¥4,400 / 年額 ¥29,800） ・ お問い合わせ：<a href="mailto:support@getbreakai.com" style="color:inherit;text-decoration:underline;">support@getbreakai.com</a> ・ <a href="/jp/archive" style="color:inherit;text-decoration:underline;">月次あんしんレポート・アーカイブ</a><br>

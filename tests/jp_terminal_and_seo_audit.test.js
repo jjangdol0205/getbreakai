@@ -53,7 +53,7 @@ test('STEP 2: Whop Native PAYMENT_CONFIG, @whop/checkout Embed Modal + Direct Fa
     assert.ok(!/lemonsqueezy|lemon\s*squeezy|polar\.sh|buy\.polar\.sh|polar_cl_|recommended_weight|売買シグナル|推奨配分|CSVエクスポート|チャートスクリプト/i.test(html), `${label} must have 0 forbidden payment or advisory terms`);
     assert.ok(html.includes('月額リサーチパス（¥4,400/月）'));
     assert.ok(html.includes('年間リサーチパス（¥29,800/年）'));
-    assert.ok(html.includes('14日間返金'));
+    assert.ok(html.includes('7日以内'));
     assert.ok(html.includes("payment') === 'success'"));
     assert.ok(html.includes('mailto:beable9489@gmail.com'));
     assert.ok(html.includes('read_complete'));
@@ -131,17 +131,17 @@ test('STEP 4: Phase 2-A & 2-B Conversion Architecture (Above-the-Fold CTA, Live 
     assert.ok(html.includes('Shippori Mincho') && html.includes('#FBFBF9'), `${label} must use Shippori Mincho & #FBFBF9 paper palette`);
 
     // Screen 0: Above-the-Fold Instant Start CTA + Live Market Temperature Badge + 2000-2025 Table
-    assert.ok(html.includes('新NISA・資産リサーチ研究室（教育目的）'), `${label} must display Educational Research Lab eyebrow`);
-    assert.ok(html.includes('騒がしい銘柄探しを手放し、二つの柱で老後資産を守り抜くために。'), `${label} must display Founding headline`);
+    assert.ok(html.includes('2000–2025年 米国現物ETF 過去統計比較（教育目的）'), `${label} must display Educational Research Lab eyebrow`);
+    assert.ok(html.includes('暴落時に狼狽売りしない新NISAと国債の比率を、25年データで30秒確認。'), `${label} must display Founding headline`);
     assert.ok(html.includes('id="gbaLiveTempBadgeJp"') && html.includes('最新データ基準日：') && html.includes('市場温度指数：'), `${label} must display live semi_overview.json temperature badge`);
-    assert.ok(html.includes('過去25年の統計バランスを確認する（無料・4問）'), `${label} must include above-the-fold primary CTA`);
+    assert.ok(html.includes('暴落時の下落幅と国債比率を30秒無料で受け取る'), `${label} must include above-the-fold primary CTA`);
     assert.ok(html.indexOf('id="btnStartPwStepUpJp"') < html.indexOf('<div class="pw-manifesto">'), `${label} primary CTA must appear ABOVE the long founding manifesto`);
     assert.ok(html.includes('~7.9%') && html.includes('-50.9%') && html.includes('~11.4%') && html.includes('-27.8%') && html.includes('0.41x'), `${label} must include 2000-2025 SMH × XLV simulation table`);
 
     // Screen 2: Zero Email Wall before Free Baseline Summary
     assert.ok(!html.includes('pwEmailGateLockedJp'), `${label} must NOT block free baseline summary behind an email wall`);
     assert.ok(html.includes('id="pwFreeBaselineSummaryJp"'), `${label} must immediately reveal free historical baseline summary`);
-    assert.ok(html.includes('この統計要約を保存し、朝刊リサーチノートを受け取る（無料）'), `${label} must render 1-line passwordless save box below summary`);
+    assert.ok(html.includes('2p過去統計要約＋楽天・SBI ¥0注文PDFを無料で受け取る'), `${label} must render 1-line passwordless save box below summary`);
     assert.ok(html.includes('月額リサーチパス（¥4,400/月）') && html.includes('年間リサーチパス（¥29,800/年）'), `${label} must display 2-tier Whop Research Pass cards`);
   }
 });

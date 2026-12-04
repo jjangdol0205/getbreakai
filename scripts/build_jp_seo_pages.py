@@ -2568,10 +2568,10 @@ def build_hub_html(date_str: str, all_specs: list, is_root: bool = False) -> str
 
         <!-- Frictionless 1-Line Passwordless Email Box Directly Below Free Summary (First Viewport) -->
         <div id="gba-jp-passwordless-signup" style="margin-top:16px;padding:18px 18px;background:#F3F8F5;border:1.5px solid #065F46;border-radius:10px;">
-          <div class="pw-kicker" style="margin-bottom:4px;color:#065F46;">3秒無料保存 &middot; 楽天・SBI ¥0 安全注文マニュアルPDF ＋ 朝の資産守り倶楽部</div>
-          <h3 class="pw-serif-h2" style="font-size:1.2rem;margin:0 0 6px;">診断結果の保存 ＋ 楽天・SBI ¥0 安全注文マニュアルPDFを無料で受け取る</h3>
+          <div class="pw-kicker" style="margin-bottom:4px;color:#065F46;">3秒無料保存 &middot; ログイン不要 &middot; 広告ゼロ &middot; 2p無料要約シート＆楽天・SBI ¥0安全注文PDF</div>
+          <h3 class="pw-serif-h2" style="font-size:1.2rem;margin:0 0 6px;">診断結果の保存 ＋ 2p無料要約シート＆楽天・SBI ¥0安全注文PDFを受け取る</h3>
           <p style="margin:0 0 12px;color:var(--pw-body);font-size:0.88rem;">
-            メールアドレスのみで、上の新NISA過去統計要約と「楽天・SBI ¥0 安全注文マニュアルPDF」を無料でお届けし、「朝の資産守り倶楽部」ノートを配信します（パスワード不要・1クリック解除OK）。
+            メールアドレスのみで、上の新NISA過去統計2p要約シートと「楽天・SBI ¥0 安全注文マニュアルPDF」を無料でお届けし、「朝の資産守り倶楽部」ノートを配信します（パスワード不要・広告ゼロ・1クリック解除OK）。
           </p>
           <form class="pw-email-form gba-jp-signup-form" id="gba-jp-club-form" onsubmit="return submitPwFreeGateJp(event)" novalidate>
             <input type="text" id="gba-jp-club-hp" name="website_hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none;">
@@ -2608,9 +2608,9 @@ def build_hub_html(date_str: str, all_specs: list, is_root: bool = False) -> str
     <section id="pricing" class="pw-tiers-section" data-pw-screen="3" style="display:none;">
       <span id="vip-vault" style="display:block;height:0;overflow:hidden;" aria-hidden="true"></span>
       <div class="pw-kicker">4-STEP VALUE LADDER &middot; 新NISA・資産リサーチ研究室（教育目的）</div>
-      <h2 class="pw-serif-h2" id="pwPricingHeadlineJp">まずは月額不要の ¥1,480 買い切り完全版、または毎朝の市場温度パスを選択</h2>
+      <h2 class="pw-serif-h2" id="pwPricingHeadlineJp">窓口手数料1%（1,000万円で年10万円）を払う前に &mdash; 証券口座待機資金の0.01%水準で25年データを手元に</h2>
       <p style="margin:0;color:var(--pw-body);font-size:0.92rem;">
-        投資助言・個別推奨は一切行わない独立系リサーチ出版として、まずは1回限りの ¥1,480 ワークブックPDFから、または毎朝の公開市場温度ニュースレター付きパスまでご自身のペースでお選びいただけます。
+        投資助言・個別推奨を一切行わない独立系リサーチ出版として、まずは月額不要の ¥1,480 買い切り12pワークブックPDF、または毎朝8時の市場温度パス（1日約147円）からご自身のペースでお選びいただけます。
       </p>
 
       <div class="pw-tier-grid" style="grid-template-columns:repeat(auto-fit,minmax(230px,1fr));">
@@ -2631,12 +2631,12 @@ def build_hub_html(date_str: str, all_specs: list, is_root: bool = False) -> str
           </a>
         </div>
 
-        <div class="pw-tier-card">
+        <div class="pw-tier-card" style="border:2px solid #065F46;background:#F8FDF9;">
           <div>
-            <div class="pw-tier-kicker">STEP 3 &middot; MONTHLY RESEARCH PASS</div>
+            <div class="pw-tier-kicker" style="color:#065F46;">STEP 3 &middot; MONTHLY RESEARCH PASS <span style="display:inline-block;margin-left:6px;padding:2px 9px;border-radius:999px;background:#065F46;color:#FFFFFF;font-size:0.74rem;font-weight:800;vertical-align:middle;">一番人気</span></div>
             <h3 class="pw-tier-name">{PRICE_LABEL_MONTHLY_JP}</h3>
             <div class="pw-tier-price">¥4,400 <span style="font-size:0.86rem;font-weight:500;color:var(--pw-muted);">/ 月（税込）</span></div>
-            <div class="pw-tier-saving">1ヶ月単位でいつでも1クリック解約可能</div>
+            <div class="pw-tier-saving">1日約147円（退職金1,000万円の約0.04%相当） ・ 1ヶ月単位でいつでも1クリック解約可能</div>
             <ul class="pw-tier-list">
               <li><strong>¥1,480 買い切りワークブック完全版の全内容</strong>を即時アンロック</li>
               <li><strong>教育目的の市場データニュースレター（毎朝8時配信）</strong>：日米市場温度指数（0〜100）と SMH &times; XLV 過去統計比率の推移記録</li>

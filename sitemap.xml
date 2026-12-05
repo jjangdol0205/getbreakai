@@ -79,6 +79,18 @@
     <priority>0.85</priority>
   </url>
   <url>
+    <loc>https://getbreakai.com/jp/guides/50s-nisa-360man-crash-timing-study</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://getbreakai.com/jp/guides/50s-tsumitate-vs-growth-1200man-drawdown</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
     <loc>https://getbreakai.com/jp/guides/60s-1000man-retirement-cushion</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>daily</changefreq>
@@ -92,6 +104,18 @@
   </url>
   <url>
     <loc>https://getbreakai.com/jp/guides/60s-3000man-nisa-tokutei-split</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://getbreakai.com/jp/guides/60s-retirement-lump-sum-2000man-split-study</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://getbreakai.com/jp/guides/65s-pension-plus-4pct-withdrawal-sequence-risk</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.85</priority>
@@ -250,32 +274,6 @@
     <loc>https://getbreakai.com/jp/semiconductor-cycle-truthofmarket-guide</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>daily</changefreq>
-    <priority>0.85</priority>
-  </url>
-
-  <url>
-    <loc>https://getbreakai.com/jp/guides/60s-retirement-lump-sum-2000man-split-study</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://getbreakai.com/jp/guides/50s-nisa-360man-crash-timing-study</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-
-  <url>
-    <loc>https://getbreakai.com/jp/guides/65s-pension-plus-4pct-withdrawal-sequence-risk</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://getbreakai.com/jp/guides/50s-tsumitate-vs-growth-1200man-drawdown</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
 </urlset>

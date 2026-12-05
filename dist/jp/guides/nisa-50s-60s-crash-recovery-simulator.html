@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>50代・60代 新NISA 毎月積立 暴落回復期間シミュレーター（SMH×XLV 3バケット） | GetBreakAI 日本</title>
+  <meta name="description" content="50代・60代の新NISA毎月積立と個人向け国債クッションを2000年・2008年・2022年の歴史的暴落で検証。100% S&amp;P500 vs SMH×XLV 3バケットの最大下落幅と元本回復月数を無料で即時計算します。" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://getbreakai.com/jp/guides/nisa-50s-60s-crash-recovery-simulator" />
+  <link rel="alternate" type="application/rss+xml" title="GetBreakAI 新NISA統計リサーチ RSS" href="https://getbreakai.com/jp/rss.xml" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="GetBreakAI 日本" />
+  <meta property="og:title" content="50代・60代 新NISA 毎月積立 暴落回復期間シミュレーター（SMH×XLV 3バケット）" />
+  <meta property="og:description" content="新NISAの初期元本・毎月積立・個人向け国債クッション比率から、過去3大暴落時の含み損と回復月数を登録不要で試算できる無料統計ツール。" />
+  <meta property="og:url" content="https://getbreakai.com/jp/guides/nisa-50s-60s-crash-recovery-simulator" />
+  <meta property="og:image" content="https://getbreakai.com/assets/og/pseo/gba_hub.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="50代・60代 新NISA 毎月積立 暴落回復期間シミュレーター" />
+  <meta name="twitter:description" content="2000・2008・2022年暴落データで新NISA 3バケットの下落幅と回復月数を即時試算。" />
+  <meta name="twitter:image" content="https://getbreakai.com/assets/og/pseo/gba_hub.png" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","name":"50代・60代 新NISA 毎月積立 暴落回復期間シミュレーター","url":"https://getbreakai.com/jp/guides/nisa-50s-60s-crash-recovery-simulator","applicationCategory":"FinanceApplication","operatingSystem":"Web","inLanguage":"ja","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"publisher":{"@type":"Organization","name":"GetBreakAI 日本","url":"https://getbreakai.com/jp/"},"description":"金融庁の新NISA公式上限（年間360万円・生涯1,800万円）と2000〜2025年公開市場統計に基づき、50代・60代の暴落時下落幅・回復月数・3バケット口座区分を即時試算する無料教育シミュレーター。"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"GetBreakAI 日本","item":"https://getbreakai.com/jp/"},{"@type":"ListItem","position":2,"name":"統計ガイド一覧","item":"https://getbreakai.com/jp/guides/"},{"@type":"ListItem","position":3,"name":"新NISA 毎月積立 暴落回復期間シミュレーター","item":"https://getbreakai.com/jp/guides/nisa-50s-60s-crash-recovery-simulator"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"50代・60代が新NISA開始直後に暴落に遭うと回復に何ヶ月かかりますか？","acceptedAnswer":{"@type":"Answer","text":"2000〜2025年の過去統計では、一括保有の100% S&amp;P500は最大約55〜56ヶ月、100% SMH単独は89ヶ月を要しましたが、SMH×XLV均衡に円建て個人向け国債クッションと毎月積立を組み合わせたケースでは回復期間が大きく短縮される傾向が確認されています。"}},{"@type":"Question","name":"個人向け国債（変動10年）や米国短期国債（SGOV）は新NISA枠に入りますか？","acceptedAnswer":{"@type":"Answer","text":"個人向け国債は新NISA対象外、また米国短期国債ETF（SGOV）も毎月分配型のため金融庁規定で新NISA対象外です。待機クッションは個人向け国債または特定口座で明確に分離管理します。"}},{"@type":"Question","name":"新NISAの成長投資枠1,200万円と生涯枠1,800万円の上限を超えた資産はどう扱いますか？","acceptedAnswer":{"@type":"Answer","text":"金融庁の新NISA制度では生涯非課税保有限度額が1,800万円（うち成長投資枠1,200万円、年間投資上限360万円）と定められています。上限を超える待機資金や現物資産は個人向け国債や特定口座へ分けて管理する設計が一般的です。"}},{"@type":"Question","name":"本シミュレーターは特定の金融商品の売買を指示するものですか？","acceptedAnswer":{"@type":"Answer","text":"いいえ。GetBreakAI 日本は金融庁公開の制度情報と過去25年の公開ETF統計に基づく独立した教育・統計リサーチツールであり、個別助言や売買推奨は一切行いません。"}}]}]}</script>
+  <style>
+    :root { --bg:#FAF7F2; --card:#FFFFFF; --ink:#111827; --muted:#4B5563; --brand:#0F2C22; --line:#E5E0D5; --soft:#F3F7F5; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--ink); font-family:'Hiragino Sans','Yu Gothic','Noto Sans JP',sans-serif; font-size:16.5px; line-height:1.75; font-variant-numeric:tabular-nums; }
+    header { background:#FFF; border-bottom:1px solid var(--line); padding:14px 20px; position:sticky; top:0; z-index:30; }
+    .hd-in { max-width:960px; margin:0 auto; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; }
+    .brand { font-size:1.12rem; font-weight:800; color:var(--brand); text-decoration:none; }
+    .nav { display:flex; gap:14px; flex-wrap:wrap; align-items:center; font-size:0.88rem; }
+    .nav a { color:var(--muted); text-decoration:none; font-weight:700; }
+    .nav a:hover { color:var(--brand); }
+    .nav a.cta { background:var(--brand); color:#FFF; padding:8px 14px; border-radius:8px; }
+    main { max-width:960px; margin:0 auto; padding:28px 18px 64px; }
+    .crumb { font-size:0.82rem; color:var(--muted); margin-bottom:12px; }
+    .crumb a { color:var(--brand); font-weight:700; text-decoration:none; }
+    .eyebrow { display:inline-block; background:#ECFDF5; color:#065F46; border:1px solid #A7F3D0; padding:4px 12px; border-radius:999px; font-size:0.78rem; font-weight:800; }
+    h1 { font-family:'Shippori Mincho','Yu Mincho',Georgia,serif; font-size:clamp(1.55rem,3.6vw,2.2rem); color:var(--brand); margin:12px 0 10px; line-height:1.35; }
+    h2 { font-size:1.22rem; color:var(--brand); margin:0 0 12px; }
+    .answer-box { background:var(--soft); border-left:4px solid var(--brand); border-radius:10px; padding:16px 18px; margin:16px 0 22px; }
+    .card { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:22px; margin:20px 0; box-shadow:0 6px 24px rgba(15,44,34,0.04); }
+    .preset-row { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:16px; }
+    .preset-btn { min-height:42px; padding:8px 14px; border-radius:999px; border:1.5px solid var(--line); background:#FAF7F2; color:var(--brand); font-weight:700; font-size:0.85rem; cursor:pointer; }
+    .preset-btn:hover { border-color:var(--brand); background:#ECFDF5; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:14px; }
+    label { display:block; font-weight:700; font-size:0.85rem; color:var(--brand); margin-bottom:6px; }
+    input, select { width:100%; min-height:46px; padding:10px 12px; font-size:1rem; border:1.5px solid #CBD5E1; border-radius:10px; background:#FFF; color:var(--ink); font-variant-numeric:tabular-nums; }
+    .kpi-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:12px; margin-top:20px; }
+    .kpi { background:#FAF7F2; border:1px solid var(--line); border-radius:12px; padding:14px; }
+    .kpi-l { font-size:0.76rem; color:var(--muted); font-weight:700; }
+    .kpi-v { font-size:1.16rem; font-weight:800; color:var(--brand); margin-top:4px; }
+    .stack-bar { display:flex; width:100%; height:24px; border-radius:999px; overflow:hidden; background:#E5E7EB; margin:14px 0 12px; }
+    .seg-cush { background:#0F766E; transition:width 0.25s ease; }
+    .seg-xlv { background:#1D4ED8; transition:width 0.25s ease; }
+    .seg-smh { background:#B45309; transition:width 0.25s ease; }
+    .legend { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:10px; }
+    .legend-item { background:#FAF7F2; border:1px solid var(--line); border-radius:10px; padding:12px; font-size:0.9rem; }
+    .dot { display:inline-block; width:10px; height:10px; border-radius:999px; margin-right:6px; }
+    .dot-cush { background:#0F766E; } .dot-xlv { background:#1D4ED8; } .dot-smh { background:#B45309; }
+    .bar-track { width:100%; height:14px; background:#E5E7EB; border-radius:999px; overflow:hidden; margin-top:4px; }
+    .bar-red { height:100%; background:#B91C1C; }
+    .bar-amber { height:100%; background:#D97706; }
+    .bar-green { height:100%; background:#0F2C22; }
+    .table-wrap { width:100%; overflow-x:auto; -webkit-overflow-scrolling:touch; }
+    table { width:100%; border-collapse:collapse; font-size:0.89rem; margin-top:10px; min-width:520px; }
+    th, td { padding:9px 10px; border-bottom:1px solid var(--line); text-align:left; white-space:nowrap; }
+    th { background:#FAF7F2; color:var(--brand); font-weight:700; }
+    tr.gba-row-trough td { background:#FEF3C7; }
+    .cta-band { background:#0F2C22; color:#FAF7F2; border-radius:16px; padding:24px; margin:24px 0; }
+    .cta-band h2 { color:#FAF7F2; margin:0 0 8px; }
+    .cta-band p { color:#D1FAE5; margin:0 0 16px; font-size:0.94rem; }
+    .cta-actions { display:flex; flex-wrap:wrap; gap:10px; }
+    .cta-light { display:inline-flex; align-items:center; min-height:48px; padding:10px 18px; border-radius:10px; background:#FAF7F2; color:#0F2C22; font-weight:800; text-decoration:none; }
+    .cta-ghost { display:inline-flex; align-items:center; min-height:48px; padding:10px 18px; border-radius:10px; border:1.5px solid #A7F3D0; color:#ECFDF5; font-weight:700; text-decoration:none; }
+    .signup-box { background:#FAF7F2; border:1.5px solid var(--line); border-radius:14px; padding:20px; margin:20px 0; }
+    .signup-form { display:flex; flex-wrap:wrap; gap:10px; margin-top:10px; }
+    .signup-form input[type="email"] { flex:1 1 240px; }
+    .signup-form button { min-height:46px; padding:10px 20px; border-radius:10px; border:none; background:#0F2C22; color:#FFF; font-weight:800; font-size:0.94rem; cursor:pointer; }
+    .hp-field { position:absolute; left:-9999px; opacity:0; pointer-events:none; }
+    .toast { display:none; margin-top:10px; padding:10px 14px; background:#ECFDF5; color:#065F46; border-radius:8px; font-weight:700; font-size:0.9rem; }
+    details.faq-item { border-top:1px solid var(--line); padding:12px 0; }
+    details.faq-item:first-of-type { border-top:none; }
+    details.faq-item summary { font-weight:700; color:var(--brand); cursor:pointer; }
+    details.faq-item p { margin:8px 0 0; color:var(--muted); font-size:0.93rem; }
+    .cite-list { margin:8px 0 0; padding-left:20px; color:var(--muted); font-size:0.88rem; }
+    .disc { font-size:0.83rem; color:var(--muted); border-top:1px solid var(--line); padding-top:16px; margin-top:28px; }
+    .disc a { color:var(--brand); font-weight:700; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="hd-in">
+      <a class="brand" href="/jp/">GetBreakAI 日本</a>
+      <nav class="nav" aria-label="メインナビゲーション">
+        <a href="/jp/">4ステップ設計</a>
+        <a href="/jp/smh-fear-greed">SMH恐怖と強欲指数</a>
+        <a href="/jp/guides/">統計ガイド一覧</a>
+        <a class="cta" href="/jp/#gba-retirement-architect-jp">無料25年統計診断 &rarr;</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="gbaCrashSimApp" data-div="GBA">
+    <div class="crumb"><a href="/jp/">GetBreakAI 日本</a> &rsaquo; <a href="/jp/guides/">統計ガイド一覧</a> &rsaquo; 50代・60代 新NISA 毎月積立 暴落回復期間シミュレーター</div>
+    <span class="eyebrow">金融庁 新NISA対応 &middot; 2000〜2025年 過去3大暴落統計</span>
+    <h1>50代・60代 新NISA 毎月積立 暴落回復期間シミュレーター（SMH&times;XLV 3バケット）</h1>
+
+    <section class="answer-box">
+      <h2 style="margin:0 0 6px;font-size:1.06rem;">50代・60代が新NISA直後に暴落を迎えたとき、回復月数はどう変わるか？</h2>
+      <p style="margin:0;"><strong>2000〜2025年の過去危機では、100% S&amp;P500一括保有で最大約55〜56ヶ月、100% SMH単独で89ヶ月の回復期間を要しました。円建て個人向け国債クッションとディフェンシブ医療（XLV）を組み合わせ、毎月積立を継続した3バケット比較モデルでは、最大下落幅と元本回復月数が大きく緩和される統計傾向が確認できます。</strong></p>
+    </section>
+
+    <section class="card" aria-label="シミュレーター入力条件">
+      <h2>1. ご世帯の新NISA元本・毎月積立・暴落シナリオを設定</h2>
+      <div class="preset-row" aria-label="代表的な世帯プリセット">
+        <button type="button" class="preset-btn" data-gba-preset="500" data-gba-monthly="10" data-gba-cushion="20" data-gba-cohort="50s">50代 &middot; 500万円＋月10万</button>
+        <button type="button" class="preset-btn" data-gba-preset="1000" data-gba-monthly="15" data-gba-cushion="20" data-gba-cohort="50s">50代 &middot; 1,000万円＋月15万</button>
+        <button type="button" class="preset-btn" data-gba-preset="1800" data-gba-monthly="10" data-gba-cushion="25" data-gba-cohort="60s">60代 &middot; 1,800万円＋国債25%</button>
+        <button type="button" class="preset-btn" data-gba-preset="3000" data-gba-monthly="5" data-gba-cushion="35" data-gba-cohort="60s">60代 &middot; 3,000万円＋国債35%</button>
+      </div>
+
+      <div class="grid">
+        <div>
+          <label for="gbaCohort">年代ステージ</label>
+          <select id="gbaCohort">
+            <option value="50s" selected>50代（積立加速・退職5〜10年前）</option>
+            <option value="60s">60代（退職金・取り崩し準備期）</option>
+          </select>
+        </div>
+        <div>
+          <label for="gbaLumpSum">初期運用資産（万円）</label>
+          <input id="gbaLumpSum" type="number" min="100" max="30000" step="100" value="1000" />
+        </div>
+        <div>
+          <label for="gbaMonthlyAdd">毎月の新NISA積立額（万円 / 上限30万）</label>
+          <input id="gbaMonthlyAdd" type="number" min="0" max="30" step="1" value="10" />
+        </div>
+        <div>
+          <label for="gbaCushionPct">円建て安全クッション比率（個人向け国債等 %）</label>
+          <input id="gbaCushionPct" type="number" min="0" max="50" step="5" value="20" />
+        </div>
+        <div>
+          <label for="gbaCrisisPreset">検証する過去の歴史的暴落</label>
+          <select id="gbaCrisisPreset">
+            <option value="2000">2000年 ITバブル崩壊（SMH -74.6%）</option>
+            <option value="2008" selected>2008年 リーマンショック（S&amp;P500 -50.9%）</option>
+            <option value="2022">2022年 米国金利急騰（株・債券同時下落）</option>
+          </select>
+        </div>
+        <div>
+          <label for="gbaEquityMix">株式部分の2本柱モデル（SMH&times;XLV）</label>
+          <select id="gbaEquityMix">
+            <option value="conservative">低変動モデル（SMH 35% / XLV 65%）</option>
+            <option value="balanced" selected>均衡モデル（SMH 50% / XLV 50%）</option>
+            <option value="growth">成長重視モデル（SMH 65% / XLV 35%）</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi"><div class="kpi-l">3バケット最大下落試算</div><div class="kpi-v" id="gbaOutMixDd">-20.5% (-205万円)</div></div>
+        <div class="kpi"><div class="kpi-l">100% S&amp;P500 最大下落比較</div><div class="kpi-v" id="gbaOutSpyDd">-50.9% (-509万円)</div></div>
+        <div class="kpi"><div class="kpi-l">3バケット元本回復目安</div><div class="kpi-v" id="gbaOutMixRec">15ヶ月</div></div>
+        <div class="kpi"><div class="kpi-l">100% S&amp;P500 回復目安</div><div class="kpi-v" id="gbaOutSpyRec">42ヶ月</div></div>
+        <div class="kpi"><div class="kpi-l">最大含み損の軽減幅（対S&amp;P500）</div><div class="kpi-v" id="gbaOutSaved">+304万円</div></div>
+        <div class="kpi"><div class="kpi-l">新NISA 生涯枠1,800万ペース</div><div class="kpi-v" id="gbaOutNisaPace">年120万円</div></div>
+      </div>
+    </section>
+
+    <section class="card" aria-label="新NISA 3バケット口座区分">
+      <h2>2. 新NISA 3バケット資産配分と口座区分の整理</h2>
+      <p id="gbaBucketNote" style="margin:0 0 8px;color:var(--muted);font-size:0.93rem;"></p>
+      <div class="stack-bar" role="img" aria-label="3バケット資産比率バー">
+        <div id="gbaBarCushion" class="seg-cush" style="width:20%;"></div>
+        <div id="gbaBarXlv" class="seg-xlv" style="width:40%;"></div>
+        <div id="gbaBarSmh" class="seg-smh" style="width:40%;"></div>
+      </div>
+      <div class="legend">
+        <div class="legend-item"><span class="dot dot-cush"></span><strong>バケット1 &middot; 円建て安全クッション</strong><div id="gbaBucketCushion" style="font-size:1.12rem;font-weight:800;color:#0F766E;margin-top:4px;">200万円 (20%)</div><div style="font-size:0.8rem;color:var(--muted);">個人向け国債（変動10年）・待機円資金（新NISA枠外）</div></div>
+        <div class="legend-item"><span class="dot dot-xlv"></span><strong>バケット2 &middot; XLV 米国ヘルスケア</strong><div id="gbaBucketXlv" style="font-size:1.12rem;font-weight:800;color:#1D4ED8;margin-top:4px;">400万円 (40%)</div><div style="font-size:0.8rem;color:var(--muted);">現物1倍ETF・新NISA成長投資枠比較対象</div></div>
+        <div class="legend-item"><span class="dot dot-smh"></span><strong>バケット3 &middot; SMH 米国半導体</strong><div id="gbaBucketSmh" style="font-size:1.12rem;font-weight:800;color:#B45309;margin-top:4px;">400万円 (40%)</div><div style="font-size:0.8rem;color:var(--muted);">現物1倍ETF・新NISA成長投資枠比較対象</div></div>
+      </div>
+    </section>
+
+    <section class="card" aria-label="過去暴落時の下落幅・回復月数比較">
+      <h2>3. 過去暴落時の最大下落幅と毎月積立回復スピード比較</h2>
+      <div style="display:grid;gap:14px;">
+        <div>
+          <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;font-size:0.92rem;"><strong>100% SMH 単独</strong><span id="gbaStressSmh">-56.2%</span></div>
+          <div class="bar-track"><div id="gbaDdBarSmh" class="bar-red" style="width:75%;"></div></div>
+        </div>
+        <div>
+          <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;font-size:0.92rem;"><strong>100% S&amp;P 500 単独</strong><span id="gbaStressSpy">-50.9%</span></div>
+          <div class="bar-track"><div id="gbaDdBarSpy" class="bar-amber" style="width:68%;"></div></div>
+        </div>
+        <div>
+          <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;font-size:0.92rem;"><strong>SMH&times;XLV ＋ 円建て国債クッション（設定値）</strong><span id="gbaStressMix">-20.5%</span></div>
+          <div class="bar-track"><div id="gbaDdBarMix" class="bar-green" style="width:27%;"></div></div>
+        </div>
+      </div>
+      <p id="gbaStressSummary" style="margin:14px 0 0;padding:12px 14px;background:#ECFDF5;border-radius:10px;color:#064E3B;font-weight:700;font-size:0.92rem;"></p>
+    </section>
+
+    <section class="card" aria-label="暴落後48ヶ月の評価額推移モデル表">
+      <h2>4. 暴落開始から48ヶ月後までの累計元本・評価額モデル表</h2>
+      <p style="margin:0 0 10px;color:var(--muted);font-size:0.88rem;">毎月積立を継続した場合の、100% S&amp;P500 と 3バケット構成（SMH&times;XLV＋安全クッション）の経過比較（教育統計モデル）。</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>経過月数</th>
+              <th>累計投入元本</th>
+              <th>100% S&amp;P500 評価目安</th>
+              <th>3バケット構成 評価目安</th>
+              <th>評価差額（対S&amp;P500）</th>
+            </tr>
+          </thead>
+          <tbody id="gbaCrashTimelineBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="cta-band" aria-label="無料4ステップ統計診断と2pサンプルPDF">
+      <h2>ご世帯の25年統計バランスと無料2pサンプルPDFを今すぐ確認</h2>
+      <p>メール壁なしで基本比較をそのまま確認できます。楽天証券・SBI証券での口座区分チェック表も無料2pサンプルPDFに収録しています。</p>
+      <div class="cta-actions">
+        <a class="cta-light" href="/jp/?utm_source=nisa_crash_sim&amp;utm_medium=cta#gba-retirement-architect-jp">無料4ステップ25年統計診断へ &rarr;</a>
+        <a class="cta-ghost" href="/jp/downloads/gba_jp_sample_2p.pdf" target="_blank" rel="noopener">無料2pサンプルPDFを開く &rarr;</a>
+        <a class="cta-ghost" href="/jp/tools/nisa-year-end">年末NISA残余枠計算機 &rarr;</a>
+      </div>
+    </section>
+
+    <section class="signup-box" aria-label="朝の資産守り倶楽部 無料メール登録">
+      <h2 style="font-size:1.12rem;margin:0 0 6px;">毎朝のSMH&times;XLV温度メモ＋無料2pサンプルPDFを受け取る</h2>
+      <p style="margin:0;color:var(--muted);font-size:0.9rem;">パスワード不要・3秒登録。過度な煽りのない静かなデータメモを平日朝にお届けします（1クリック解除対応）。</p>
+      <form class="signup-form" data-dc-pseo-signup="1" data-div="GBA" data-segment="nisa_crash_sim" data-lang="ja" data-slug="nisa-50s-60s-crash-recovery-simulator" data-msg-err="正しいメールアドレスを入力してください。" data-msg-ok="ご登録が完了しました。無料2pサンプルPDFをすぐにご覧いただけます：" data-reward-url="/jp/downloads/gba_jp_sample_2p.pdf" data-reward-label="無料2pサンプルPDFを開く &rarr;">
+        <input class="hp-field" type="text" name="website_hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+        <label for="gbaCrashEmail" style="position:absolute;width:1px;height:1px;overflow:hidden;">メールアドレス</label>
+        <input id="gbaCrashEmail" type="email" required autocomplete="email" placeholder="name@example.jp" />
+        <button type="submit">無料PDFを受け取る &rarr;</button>
+      </form>
+      <div class="toast" data-dc-pseo-status="1" role="status" aria-live="polite"></div>
+    </section>
+
+    <section class="card" aria-label="よくある質問">
+      <h2>よくある質問（FAQ）</h2>
+      <details class="faq-item"><summary>50代・60代が新NISA開始直後に暴落に遭うと回復に何ヶ月かかりますか？</summary><p>2000〜2025年の過去統計では、一括保有の100% S&amp;P500は最大約55〜56ヶ月、100% SMH単独は89ヶ月を要しました。一方、SMH&times;XLV均衡に円建て個人向け国債クッションと毎月積立を併用した比較ケースでは、下落幅が抑えられる分だけ元本回復月数が大幅に短縮される傾向が確認されています。</p></details>
+      <details class="faq-item"><summary>個人向け国債（変動10年）や米国短期国債（SGOV）は新NISA枠に入りますか？</summary><p>個人向け国債は新NISA対象外、また米国短期国債ETF（SGOV）も毎月分配型のため金融庁規定で新NISA対象外です。待機クッションは個人向け国債または特定口座で分離管理します。</p></details>
+      <details class="faq-item"><summary>新NISAの成長投資枠1,200万円と生涯枠1,800万円の上限を超えた資産はどう扱いますか？</summary><p>金融庁の新NISA制度では生涯非課税保有限度額が1,800万円（うち成長投資枠1,200万円、年間投資上限360万円）と定められています。上限を超える待機資金や現物資産は個人向け国債や特定口座へ分けて管理します。</p></details>
+      <details class="faq-item"><summary>本シミュレーターは特定の金融商品の売買を指示するものですか？</summary><p>いいえ。GetBreakAI 日本は金融庁公開の制度情報と過去25年の公開ETF統計に基づく独立した教育・統計リサーチツールであり、個別助言や売買推奨は一切行いません。</p></details>
+    </section>
+
+    <section class="card" aria-label="一次データ出典・算出根拠">
+      <h2>一次公式出典・統計データの根拠</h2>
+      <ul class="cite-list">
+        <li><strong>金融庁「新しいNISA」公式制度概要:</strong> 年間投資上限360万円（つみたて投資枠120万円＋成長投資枠240万円）、生涯非課税保有限度額1,800万円（うち成長投資枠1,200万円）、毎月分配型商品の対象外規定。</li>
+        <li><strong>米国市場公開トータルリターン統計（2000〜2025年）＆ FRED 金利データ:</strong> S&amp;P 500、VanEck Semiconductor ETF（SMH）、Health Care Select Sector SPDR（XLV）の過去3大危機（2000年・2008年・2022年）におけるドローダウン・回復月数実績。</li>
+      </ul>
+    </section>
+
+    <p class="disc">
+      <strong>免責事項（教育・統計参考専用）:</strong> 本シミュレーターは過去統計と金融庁公開制度に基づくセルフサービス教育ツールであり、将来の運用成果を保証するものではなく、投資助言・税務助言ではありません。 &middot; <a href="/jp/guides/">統計ガイド一覧</a> &middot; <a href="/jp/about">運営者情報</a> &middot; <a href="/jp/tokushoho">特定商取引法に基づく表記</a> &middot; <a href="/jp/privacy">プライバシーポリシー</a> &middot; 更新日 2026-12-05
+    </p>
+  </main>
+
+  <script defer src="/hq_member_crm_client.js?v=20261205nisa"></script>
+  <script defer src="/assets/dc-pseo-signup.js?v=20261205nisa"></script>
+  <script defer src="/assets/gba-nisa-crash-calc.js?v=20261205nisa"></script>
+</body>
+</html>

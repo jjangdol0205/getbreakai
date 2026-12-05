@@ -25,6 +25,18 @@
     <priority>0.85</priority>
   </url>
   <url>
+    <loc>https://getbreakai.com/jp/tools/nisa-year-end</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://getbreakai.com/jp/about</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
     <loc>https://getbreakai.com/jp/terms</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>daily</changefreq>
@@ -122,6 +134,12 @@
   </url>
   <url>
     <loc>https://getbreakai.com/jp/guides/70s-3000man-jgb-variable10-compare</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://getbreakai.com/jp/guides/nisa-50s-60s-crash-recovery-simulator</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.85</priority>

@@ -384,11 +384,14 @@ def send_telegram_video_and_kit(outbox_dir, kits):
             "-F", f"video=@{mp4_path}",
             "-F", f"caption={caption[:1000]}"
         ]
-        res = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace")
-        if res.returncode == 0 and '"ok":true' in res.stdout:
-            print(f"[OK] Sent MP4 video #{idx} ({k['file']}) + Copy-Paste Caption to Telegram ({chat_id})")
-        else:
-            print(f"[WARN] Telegram video send status for {k['file']}: {res.stdout[:200]}")
+        try:
+            res = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=45)
+            if res.returncode == 0 and '"ok":true' in res.stdout:
+                print(f"[OK] Sent MP4 video #{idx} ({k['file']}) + Copy-Paste Caption to Telegram ({chat_id})")
+            else:
+                print(f"[WARN] Telegram video send status for {k['file']}: {(res.stdout or res.stderr)[:200]}")
+        except Exception as exc:
+            print(f"[WARN] Telegram video send exception for {k['file']}: {type(exc).__name__}: {exc}")
 
 
 def post_webhook_if_configured(date_str, outbox_dir):

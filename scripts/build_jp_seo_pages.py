@@ -1309,31 +1309,31 @@ def build_flagship_essay_jp_html(date_str: str) -> str:
 """
 
 def _load_live_temp_badge_jp(fallback_date: str) -> str:
-    semi_path = os.path.join(ROOT_DIR, "data", "semi_overview.json")
-    as_of = fallback_date or "2026-11-19"
-    score_int = 52
+    fg_path = os.path.join(ROOT_DIR, "data", "smh_fg_latest.json")
+    as_of = fallback_date or "2026-12-03"
+    score_val = 50.0
     regime_lbl = "中立圏"
-    if os.path.isfile(semi_path):
+    if os.path.isfile(fg_path):
         try:
-            with open(semi_path, "r", encoding="utf-8") as sf:
-                ov = json.load(sf)
-            if ov.get("date"):
-                as_of = str(ov["date"]).strip()
-            raw_sc = ov.get("fg_score", ov.get("fear_greed_score", ov.get("score", 52)))
-            score_int = int(round(float(raw_sc)))
-            if score_int <= 25:
+            with open(fg_path, "r", encoding="utf-8") as fgf:
+                fg = json.load(fgf)
+            if fg.get("as_of_date"):
+                as_of = str(fg["as_of_date"]).strip()
+            score_val = float(fg.get("score", 50.0))
+            if score_val <= 25:
                 regime_lbl = "極度の恐怖圏"
-            elif score_int <= 44:
+            elif score_val <= 44:
                 regime_lbl = "慎重・警戒圏"
-            elif score_int <= 55:
+            elif score_val <= 55:
                 regime_lbl = "中立圏"
-            elif score_int <= 75:
+            elif score_val <= 75:
                 regime_lbl = "強気圏"
             else:
                 regime_lbl = "過熱注意圏"
+            return f"最新データ基準日：{as_of} ・ SMH恐怖と強欲指数：{score_val:.1f} / 100（{regime_lbl}） →"
         except Exception:
             pass
-    return f"最新データ基準日：{as_of} ・ 市場温度指数：{score_int} / 100（{regime_lbl}）"
+    return f"最新データ基準日：{as_of} ・ SMH恐怖と強欲指数：{score_val:.1f} / 100（{regime_lbl}） →"
 
 
 def build_hub_html(date_str: str, all_specs: list, is_root: bool = False) -> str:
@@ -2304,7 +2304,9 @@ def build_hub_html(date_str: str, all_specs: list, is_root: bool = False) -> str
     }}
     .pw-sim-table {{ font-variant-numeric: tabular-nums; }}
     @media (max-width: 768px) {{
-      .pw-shell {{ padding: 20px 18px 104px; }}
+      .pw-shell {{ padding: 14px 16px 104px; }}
+      .pw-masthead {{ padding-bottom: 10px; margin-bottom: 16px; gap: 4px 12px; }}
+      .pw-serif-h1 {{ margin-bottom: 12px; }}
       .pw-table-card::after {{
         content: "左右にスワイプして25年比較データ全体を確認できます";
         display: block;
@@ -2337,7 +2339,7 @@ def build_hub_html(date_str: str, all_specs: list, is_root: bool = False) -> str
     <!-- Screen 0: Above-the-Fold Instant Start CTA + Live Market Temperature + Founding Note & 2000-2025 Statistical Case Study Table -->
     <section id="pwScreen0Jp" data-pw-screen="0">
       <div class="pw-kicker">2000–2025年 米国現物ETF 過去統計比較（教育目的）</div>
-      <h1 class="pw-serif-h1">暴落時に狼狽売りしない新NISAと国債の比率を、25年データで30秒確認。</h1>
+      <h1 class="pw-serif-h1" data-kaizen-lock="1">暴落時に狼狽売りしない新NISAと個人向け国債の比率を、25年データで30秒確認。</h1>
 
       <a href="/jp/smh-fear-greed" class="pw-live-temp-pill" id="gbaLiveTempBadgeJp" role="status" aria-live="polite" style="text-decoration:none;cursor:pointer;">
         <span class="pw-live-dot" aria-hidden="true"></span>
@@ -2345,10 +2347,11 @@ def build_hub_html(date_str: str, all_specs: list, is_root: bool = False) -> str
       </a>
 
       <div class="pw-primary-cta-wrap pw-above-fold-cta">
-        <button type="button" class="pw-btn-primary pw-btn-emerald" id="btnStartPwStepUpJp" onclick="startPwStepUpJp()">
-          暴落時の下落幅と国債比率を30秒無料で受け取る &rarr;
+        <p style="margin:0 0 10px;font-size:0.92rem;line-height:1.58;color:var(--pw-body);">2000–2025年過去統計：SMH&times;XLV 最大下落 <strong>-27.8%</strong>（S&amp;P500 <strong>-50.9%</strong>）＋ 個人向け国債・SGOVクッションで生活費を守る比較表（教育目的）。</p>
+        <button type="button" class="pw-btn-primary pw-btn-emerald" id="btnStartPwStepUpJp" data-kaizen-lock="1" onclick="startPwStepUpJp()">
+          25年暴落データと国債クッション比率を30秒で見る（無料） &rarr;
         </button>
-        <span class="pw-cta-caption">日本語・証券口座ログイン不要 ・ 2000–2025年統計比較をメール壁なしで即時開示</span>
+        <span class="pw-cta-caption">4問・30秒 ・ メール登録不要・証券口座ログイン不要で即時表示</span>
       </div>
 
       <figure class="pw-editorial-figure">
@@ -2425,7 +2428,7 @@ def build_hub_html(date_str: str, all_specs: list, is_root: bool = False) -> str
 
       <div class="pw-primary-cta-wrap">
         <button type="button" class="pw-btn-primary pw-btn-emerald" id="btnPwStartStepUpJp" onclick="startPwStepUpJp()">
-          暴落時の下落幅と国債比率を30秒無料で受け取る &rarr;
+          25年暴落データと国債クッション比率を30秒で見る（無料） &rarr;
         </button>
         <span class="pw-cta-caption">全4問（1問ずつ進行） ・ 登録不要で即時表示 ・ 証券口座ログイン不要</span>
       </div>
@@ -2671,9 +2674,6 @@ def build_hub_html(date_str: str, all_specs: list, is_root: bool = False) -> str
         公式決済基盤：{MOR_LABEL_EN_JP}（日本円 JPY 建て請求：買い切り ¥1,480 / 月額 ¥4,400 / 年額 ¥29,800） ・ お問い合わせ：<a href="mailto:support@getbreakai.com" style="color:inherit;text-decoration:underline;">support@getbreakai.com</a> ・ <a href="/jp/archive" style="color:inherit;text-decoration:underline;">月次あんしんレポート・アーカイブ</a><br>
         提供区分：「{SOFTWARE_POSITIONING_JP}」
       </p>
-      <div style="margin-top:18px;padding:16px 18px;background:#FFFFFF;border:1px solid #E2E8F0;border-radius:10px;font-size:0.88rem;color:#475569;">
-        <strong style="color:#0F172A;">初期読者レビュー募集：</strong> 無料サンプルPDFや新NISA 1,800万円ワークブックをご覧になったご感想をぜひお寄せください。<a href="mailto:support@getbreakai.com?subject=GetBreakAI%20Reader%20Review" style="color:#065F46;font-weight:700;text-decoration:underline;margin-left:6px;">2行レビューを送る &rarr;</a>
-      </div>
     </section>
 
     <!-- Screen 4: Paid Research Vault JP (円建て SMH x XLV + 個人向け国債/SGOV PDF・-35%ストレステスト・新NISA 1,800万円非課税ロードマップ・楽天/SBI 5分図解・月次あんしん成績表) -->

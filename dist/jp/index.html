@@ -951,7 +951,9 @@
     }
     .pw-sim-table { font-variant-numeric: tabular-nums; }
     @media (max-width: 768px) {
-      .pw-shell { padding: 20px 18px 104px; }
+      .pw-shell { padding: 14px 16px 104px; }
+      .pw-masthead { padding-bottom: 10px; margin-bottom: 16px; gap: 4px 12px; }
+      .pw-serif-h1 { margin-bottom: 12px; }
       .pw-table-card::after {
         content: "左右にスワイプして25年比較データ全体を確認できます";
         display: block;
@@ -985,18 +987,19 @@
     <!-- Screen 0: Above-the-Fold Instant Start CTA + Live Market Temperature + Founding Note & 2000-2025 Statistical Case Study Table -->
     <section id="pwScreen0Jp" data-pw-screen="0">
       <div class="pw-kicker">2000–2025年 米国現物ETF 過去統計比較（教育目的）</div>
-      <h1 class="pw-serif-h1">暴落時に狼狽売りしない新NISAと国債の比率を、25年データで30秒確認。</h1>
+      <h1 class="pw-serif-h1" data-kaizen-lock="1">暴落時に狼狽売りしない新NISAと個人向け国債の比率を、25年データで30秒確認。</h1>
 
       <a href="/jp/smh-fear-greed" class="pw-live-temp-pill" id="gbaLiveTempBadgeJp" role="status" aria-live="polite" style="text-decoration:none;cursor:pointer;">
         <span class="pw-live-dot" aria-hidden="true"></span>
-        <span id="gbaLiveTempTextJp">最新データ基準日：2026-11-20 ・ 市場温度指数：5 / 100（極度の恐怖圏）</span>
+        <span id="gbaLiveTempTextJp">最新データ基準日：2026-12-03 ・ SMH恐怖と強欲指数：18.5 / 100（極度の恐怖圏） →</span>
       </a>
 
       <div class="pw-primary-cta-wrap pw-above-fold-cta">
-        <button type="button" class="pw-btn-primary pw-btn-emerald" id="btnStartPwStepUpJp" data-csp-click="h_77205abe7285">
-          暴落時の下落幅と国債比率を30秒無料で受け取る &rarr;
+        <p style="margin:0 0 10px;font-size:0.92rem;line-height:1.58;color:var(--pw-body);">2000–2025年過去統計：SMH&times;XLV 最大下落 <strong>-27.8%</strong>（S&amp;P500 <strong>-50.9%</strong>）＋ 個人向け国債・SGOVクッションで生活費を守る比較表（教育目的）。</p>
+        <button type="button" class="pw-btn-primary pw-btn-emerald" id="btnStartPwStepUpJp" data-kaizen-lock="1" data-csp-click="h_77205abe7285">
+          25年暴落データと国債クッション比率を30秒で見る（無料） &rarr;
         </button>
-        <span class="pw-cta-caption">日本語・証券口座ログイン不要 ・ 2000–2025年統計比較をメール壁なしで即時開示</span>
+        <span class="pw-cta-caption">4問・30秒 ・ メール登録不要・証券口座ログイン不要で即時表示</span>
       </div>
 
       <figure class="pw-editorial-figure">
@@ -1073,7 +1076,7 @@
 
       <div class="pw-primary-cta-wrap">
         <button type="button" class="pw-btn-primary pw-btn-emerald" id="btnPwStartStepUpJp" data-csp-click="h_77205abe7285">
-          暴落時の下落幅と国債比率を30秒無料で受け取る &rarr;
+          25年暴落データと国債クッション比率を30秒で見る（無料） &rarr;
         </button>
         <span class="pw-cta-caption">全4問（1問ずつ進行） ・ 登録不要で即時表示 ・ 証券口座ログイン不要</span>
       </div>
@@ -1319,9 +1322,6 @@
         公式決済基盤：Whop.com（Global Card / JCB / Visa / Mastercard / Apple Pay / Google Pay）（日本円 JPY 建て請求：買い切り ¥1,480 / 月額 ¥4,400 / 年額 ¥29,800） ・ お問い合わせ：<a href="mailto:support@getbreakai.com" style="color:inherit;text-decoration:underline;">support@getbreakai.com</a> ・ <a href="/jp/archive" style="color:inherit;text-decoration:underline;">月次あんしんレポート・アーカイブ</a><br>
         提供区分：「教育目的の市場データニュースレター ＋ 2000–2025年 過去統計ワークブック（投資助言・個別推奨は一切行わない独立系リサーチ出版）」
       </p>
-      <div style="margin-top:18px;padding:16px 18px;background:#FFFFFF;border:1px solid #E2E8F0;border-radius:10px;font-size:0.88rem;color:#475569;">
-        <strong style="color:#0F172A;">初期読者レビュー募集：</strong> 無料サンプルPDFや新NISA 1,800万円ワークブックをご覧になったご感想をぜひお寄せください。<a href="mailto:support@getbreakai.com?subject=GetBreakAI%20Reader%20Review" style="color:#065F46;font-weight:700;text-decoration:underline;margin-left:6px;">2行レビューを送る &rarr;</a>
-      </div>
     </section>
 
     <!-- Screen 4: Paid Research Vault JP (円建て SMH x XLV + 個人向け国債/SGOV PDF・-35%ストレステスト・新NISA 1,800万円非課税ロードマップ・楽天/SBI 5分図解・月次あんしん成績表) -->

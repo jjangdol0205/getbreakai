@@ -41,7 +41,7 @@ const BLOCKED_PREFIXES = [
 const CRO_TARGET_PATHS = new Set(['/', '/index.html', '/jp', '/jp/', '/jp/index.html']);
 const R2_CRO_BASE = 'https://pub-c1592ad8d860431c9bf3d4dd12c228ef.r2.dev/cro';
 const ALLOWED_DENSITY = new Set(['cro-pad-compact', 'cro-pad-airy']);
-const GBA_FORBIDDEN_RE = /(?:<|>|javascript:|on(?:click|error|load|submit|input)\s*=|[\uAC00-\uD7A3]|t\.me|telegram|\u30c6\u30ec\u30b0\u30e9\u30e0|\u30af\u30aa\u30f3\u30c4|\u30aa\u30eb\u30ab\u30f3|1489|\bvym\b|\bclinical\b|\b1:1\b|1\u5bfe1|lemonsqueezy|beable9489|trycloudflare\.com)/i;
+const GBA_FORBIDDEN_RE = /(?:<|>|javascript:|on(?:click|error|load|submit|input)\s*=|[\uAC00-\uD7A3]|t\.me|telegram|\u30c6\u30ec\u30b0\u30e9\u30e0|\u30af\u30aa\u30f3\u30c4|\u30aa\u30eb\u30ab\u30f3|1489|\bvym\b|\bclinical\b|\b1:1\b|1\u5bfe1|\u6700\u9069(?:(?:\u8cc7\u7523)?\u914d\u5206|\u306a?\u6bd4\u7387|\u89e3|\u30dd\u30fc\u30c8\u30d5\u30a9\u30ea\u30aa)|lemonsqueezy|beable9489|trycloudflare\.com)/i;
 const SLOT_SELECTORS_GBA = [
   ['hero_h1', 'h1.pw-serif-h1'],
   ['cta_primary', '#btnStartPwStepUpJp'],
@@ -216,6 +216,7 @@ export async function onRequest(context) {
       if (val && val.length <= 220 && !GBA_FORBIDDEN_RE.test(val)) {
         rewriter = rewriter.on(selector, {
           element(el) {
+            if (!previewId && el.getAttribute('data-kaizen-lock') === '1') return;
             el.setInnerContent(val, { html: false });
           },
         });
